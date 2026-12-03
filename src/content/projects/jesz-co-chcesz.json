@@ -12,7 +12,7 @@
   ],
   "parts": [
     {
-      "name": "Front end",
+      "name": "Front End",
       "skillIds": [
         "react",
         "typescript",
@@ -24,7 +24,7 @@
       ]
     },
     {
-      "name": "Back end",
+      "name": "Back End",
       "skillIds": ["nestjs", "typescript", "mongodb", "passport", "rxjs", "express"]
     },
     {

@@ -1,21 +1,21 @@
 ---
 import PostList from "~/components/blog/list/PostList.astro"
+import Section from "~/components/common/Section"
 import { getTags, pathsFrom, type Post } from "~/content"
-
-import Layout from "../../layouts/Layout.astro"
+import Listing from "~/layouts/Listing.astro"
 
 export const getStaticPaths = pathsFrom(getTags, id => ({ params: { id } }))
 
 const tag = Astro.params.id
 ---
 
-<Layout name={`#${tag} - Tags`} description={`List of all posts with the #${tag} tag.`}>
-  <main class="min-h-screen">
-    <header class="centered-header">
-      <h1 class="pb-4 text-3xl text-purple-700 sm:text-4xl dark:text-purple-300">#{tag}</h1>
-    </header>
-    <section class="mx-auto max-w-[calc(var(--spacing-reading)+3rem)]">
-      <PostList heading={2} filter={(p: Post) => p.data.tags.includes(tag)} />
-    </section>
-  </main>
-</Layout>
+<Listing
+  name={`#${tag} - Tags`}
+  heading={`#${tag}`}
+  description={`List of all posts with the #${tag} tag.`}
+  lead={`All blog posts tagged #${tag}.`}
+>
+  <Section id="posts">
+    <PostList heading={2} filter={(p: Post) => p.data.tags.includes(tag)} class="-my-5" />
+  </Section>
+</Listing>

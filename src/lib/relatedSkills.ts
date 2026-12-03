@@ -22,14 +22,17 @@ export function calculateRelatedSkills(
   )
 
   function similarity(a: string, b: string) {
-    return a === b ? 0 : 10 * jaccard(a, b, parts) + jaccard(a, b, projects)
+    return 10 * jaccard(a, b, parts) + jaccard(a, b, projects)
   }
 
   return Object.fromEntries(
     skillIds.map(target => [
       target,
-      sortBy(skillList, [s => -similarity(target, s.id)])
-        .slice(0, 4)
+      sortBy(
+        skillList.filter(s => s.id !== target),
+        [s => -similarity(target, s.id)],
+      )
+        .slice(0, 5)
         .map(s => s.id),
     ]),
   )

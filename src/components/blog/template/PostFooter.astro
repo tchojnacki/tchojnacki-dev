@@ -1,78 +1,12 @@
 ---
-import {
-  IconBrandGithub,
-  IconBrandLinkedin,
-  IconBrandReddit,
-  IconBrandX,
-  IconBrandYcombinator,
-  IconRss,
-} from "@tabler/icons-react"
-
-import Link from "~/components/common/Link"
+import PostFooterInner from "./PostFooterInner"
 
 interface Props {
   id: string
 }
 
 const { id } = Astro.props
-
 const url = new URL(`/blog/${id}`, Astro.site).href
-
-const socials = [
-  {
-    Icon: IconBrandX,
-    name: "X (formerly Twitter)",
-    href: `https://x.com/intent/tweet?url=${url}`,
-  },
-  {
-    Icon: IconBrandLinkedin,
-    name: "LinkedIn",
-    href: `https://www.linkedin.com/sharing/share-offsite?url=${url}`,
-  },
-  {
-    Icon: IconBrandReddit,
-    name: "Reddit",
-    href: `https://www.reddit.com/submit?url=${url}`,
-  },
-  {
-    Icon: IconBrandYcombinator,
-    name: "Hacker News",
-    href: `https://news.ycombinator.com/submitlink?u=${url}`,
-  },
-]
 ---
 
-<footer class="mt-8 flex flex-col gap-4 px-6 py-4 text-center text-sm">
-  <ul class="flex justify-center gap-4">
-    {socials.map(({ Icon, name, href }) => {
-      const title = `Share on ${name}...`
-      return (
-        <li>
-          <a
-            {href}
-            {title}
-            draggable={false}
-            target="_blank"
-            rel="noreferrer"
-            class="group text-purple-700 duration-200 hover:text-neutral-1000 dark:text-purple-300 dark:hover:text-neutral-0"
-          >
-            <Icon className="duration-200 group-active:scale-95" size={32} aria-label={title} />
-          </a>
-        </li>
-      )
-    })}
-  </ul>
-  <p>
-    <Link
-      href={`https://github.com/tchojnacki/tchojnacki-dev/edit/main/src/content/posts/${id}.mdx`}
-    >
-      Fix a typo on <IconBrandGithub size={16} className="inline-block" role="presentation" />{" "}
-      GitHub.
-    </Link>
-  </p>
-  <p>
-    <Link href="/rss.xml">
-      Subscribe to <IconRss size={16} className="inline-block" role="presentation" /> RSS.
-    </Link>
-  </p>
-</footer>
+<PostFooterInner {id} {url} />

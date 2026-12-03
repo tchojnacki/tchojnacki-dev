@@ -50,7 +50,7 @@ export default function PermArrows({ y1, y2, oldDurations, perm }: PermArrowsPro
           markerHeight="6"
           orient="auto-start-reverse"
         >
-          <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor" />
+          <path d="M 0 0 L 10 5 L 0 10 z" className="fill-fg-subtle" />
         </marker>
       </defs>
 
@@ -58,8 +58,8 @@ export default function PermArrows({ y1, y2, oldDurations, perm }: PermArrowsPro
         <line
           key={i}
           {...{ x1, y1, x2, y2 }}
-          stroke="currentColor"
-          strokeWidth={3}
+          className="stroke-fg-subtle"
+          strokeWidth={2}
           markerEnd={`url(#${headId})`}
         />
       ))}

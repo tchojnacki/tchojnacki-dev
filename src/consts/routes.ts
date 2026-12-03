@@ -23,4 +23,8 @@ export const routes = {
     href: "/sitemap",
     label: "Sitemap",
   },
+  rss: {
+    href: "/rss.xml",
+    label: "RSS Feed",
+  },
 }

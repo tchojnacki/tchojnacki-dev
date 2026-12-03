@@ -1,0 +1,23 @@
+---
+import ThemeToggleInner from "./ThemeToggleInner"
+---
+
+<ThemeToggleInner />
+
+<script>
+  type Theme = "dark" | "light"
+
+  declare global {
+    interface Window {
+      applyTheme: (theme: Theme) => void
+    }
+  }
+
+  for (const button of document.querySelectorAll("[data-theme-toggle]")) {
+    button.addEventListener("click", () => {
+      const next: Theme = document.documentElement.classList.contains("dark") ? "light" : "dark"
+      window.applyTheme(next)
+      localStorage.setItem("theme", next)
+    })
+  }
+</script>

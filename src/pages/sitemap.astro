@@ -1,72 +1,77 @@
 ---
 import Link from "~/components/common/Link"
+import Section from "~/components/common/Section"
 import { routes } from "~/consts/routes"
 import { getPosts, getSkills, getTags } from "~/content"
 import Listing from "~/layouts/Listing.astro"
 
-const listClass = "list-disc pl-8"
+const { projects, blog, tags, skills, sitemap } = routes
 
-const postList = await getPosts()
-const tagList = await getTags()
-const skillList = await getSkills()
+interface Group {
+  title: string
+  href?: string
+  links: { href: string; label: string }[]
+  wide?: boolean
+}
 
-const { about, projects, blog, tags, skills } = routes
+const groups: Group[] = [
+  { title: "Home", href: "/", links: [projects, blog, tags, skills, sitemap] },
+  {
+    title: "Feeds and files",
+    links: ["/rss.xml", "/sitemap-index.xml", "/robots.txt", "/hiring.json"].map(href => ({
+      href,
+      label: href,
+    })),
+  },
+  {
+    ...blog,
+    title: blog.label,
+    links: (await getPosts()).map(p => ({ href: `/blog/${p.id}`, label: p.data.title })),
+  },
+  {
+    ...tags,
+    title: tags.label,
+    links: (await getTags()).map(t => ({ href: `/tags/${t}`, label: `#${t}` })),
+  },
+  {
+    ...skills,
+    title: skills.label,
+    links: (await getSkills()).map(s => ({ href: `/skills/${s.id}`, label: s.name })),
+    wide: true,
+  },
+]
 ---
 
 <Listing name="Sitemap" description="List of all pages in Tomasz Chojnacki's website.">
-  <div class="flex flex-col items-center text-left">
-    <ul class={listClass}>
-      <li>
-        <Link href={about.href}>{about.label}</Link>
-      </li>
-      <li>
-        <Link href={projects.href}>{projects.label}</Link>
-      </li>
-      <li>
-        <Link href={blog.href}>{blog.label}</Link>
-        <ul class={listClass}>
-          {postList.map(p => (
-            <li>
-              <Link href={`/blog/${p.id}`}>"{p.data.title}"</Link>
-            </li>
-          ))}
-        </ul>
-      </li>
-      <li>
-        <Link href={tags.href}>{tags.label}</Link>
-        <ul class={listClass}>
-          {tagList.map(t => (
-            <li>
-              <Link href={`/tags/${t}`}>#{t}</Link>
-            </li>
-          ))}
-        </ul>
-      </li>
-      <li>
-        <Link href={skills.href}>{skills.label}</Link>
-        <ul class={listClass}>
-          {skillList.map(s => (
-            <li>
-              <Link href={`/skills/${s.id}`}>{s.name}</Link>
-            </li>
-          ))}
-        </ul>
-      </li>
-    </ul>
-    <hr class="my-8 w-1/2 border-t border-t-neutral-900 dark:border-t-neutral-100" />
-    <ul class={listClass}>
-      <li>
-        <Link href="/rss.xml">/rss.xml</Link>
-      </li>
-      <li>
-        <Link href="/sitemap-index.xml">/sitemap-index.xml</Link>
-      </li>
-      <li>
-        <Link href="/robots.txt">/robots.txt</Link>
-      </li>
-      <li>
-        <Link href="/hiring.json">/hiring.json</Link>
-      </li>
-    </ul>
-  </div>
+  <Section id="sitemap">
+    <nav aria-label="Sitemap">
+      <ul class="grid gap-10 md:grid-cols-2">
+        {groups.map(({ title, href, links, wide = false }) => (
+          <li class:list={[wide && "md:col-span-2"]}>
+            <h2 class="text-lg font-semibold tracking-tight text-fg">
+              {href === undefined ? (
+                title
+              ) : (
+                <Link {href} className="font-semibold">
+                  {title}
+                </Link>
+              )}
+            </h2>
+            <ul
+              class:list={[
+                "mt-3 list-disc space-y-2 pl-6 text-fg-muted marker:text-fg-subtle",
+                wide && "gap-x-8 sm:columns-2 lg:columns-3",
+              ]}
+            >
+              {links.map(link => (
+                <li class="break-inside-avoid">
+                  <Link href={link.href}>{link.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </Section>
 </Listing>

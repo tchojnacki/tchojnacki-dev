@@ -4,7 +4,7 @@ export const featuredPosts = [
   "evaluating-gleam-with-aoc",
 ]
 
-export const featuredSkills = ["react", "typescript", "python", "rust"]
+export const featuredSkills = ["typescript", "react", "nestjs", "rust", "python"]
 
 export const featuredProjects = ["tchojnacki-dev", "senso", "attorney-site"]
 

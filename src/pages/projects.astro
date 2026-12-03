@@ -1,8 +1,15 @@
 ---
+import Section from "~/components/common/Section"
 import ProjectList from "~/components/projects/ProjectList.astro"
-import Layout from "~/layouts/Layout.astro"
+import Listing from "~/layouts/Listing.astro"
 ---
 
-<Layout name="Projects" description="List of Tomasz Chojnacki's software projects.">
-  <ProjectList heading={1} />
-</Layout>
+<Listing
+  name="Projects"
+  description="List of Tomasz Chojnacki's software projects."
+  lead="Personal, academic and freelance software I have built, most notable first."
+>
+  <Section id="all-projects">
+    <ProjectList heading={2} priority />
+  </Section>
+</Listing>

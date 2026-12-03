@@ -1,17 +1,18 @@
 ---
-import Link from "~/components/common/Link"
+import Section from "~/components/common/Section"
+import SkillCardWrapper from "~/components/skills/SkillCardWrapper.astro"
 import { getSkills } from "~/content"
 import Listing from "~/layouts/Listing.astro"
 
 const skills = await getSkills()
 ---
 
-<Listing name="Skills" description="List of all skills from Tomasz Chojnacki's projects.">
-  <ul>
-    {skills.map(s => (
-      <li>
-        <Link href={`/skills/${s.id}`}>{s.name}</Link>
-      </li>
-    ))}
-  </ul>
+<Listing
+  name="Skills"
+  description="List of all skills from Tomasz Chojnacki's projects."
+  lead="Languages, frameworks and tools I have used across my projects and posts."
+>
+  <Section id="all-skills">
+    <SkillCardWrapper skillIds={skills.map(({ id }) => id)} />
+  </Section>
 </Listing>

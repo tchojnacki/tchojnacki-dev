@@ -7,7 +7,7 @@ const network = new Network(2, [4, 4, 1])
 
 const meta = {
   component: ObjectTreeComponent,
-  title: "Blog/Post/ObjectTree",
+  title: "Blog/Specific/ObjectTree",
 } satisfies Meta<typeof ObjectTreeComponent>
 
 export default meta

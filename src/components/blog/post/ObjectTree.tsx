@@ -25,34 +25,25 @@ function PropertyNode({ name, value }: PropertyNodeProps) {
     const isIndex = !Number.isNaN(parseInt(name))
     return (
       <>
-        <span className={isIndex ? "opacity-50" : ""}>{formatted}</span>
-        <span className="opacity-50">:&nbsp;</span>
+        <span className={isIndex ? "text-fg-subtle" : ""}>{formatted}</span>
+        <span className="text-fg-subtle">:&nbsp;</span>
       </>
     )
   })()
 
   const typeFrag = (() => {
     if (Array.isArray(value)) {
-      return (
-        <span className="text-purple-700 opacity-50 dark:text-purple-300">
-          Array({value.length})
-        </span>
-      )
+      return <span className="text-accent-text">Array({value.length})</span>
     }
     if (typeof value === "object" && value !== null) {
       const constr = Reflect.getPrototypeOf(value)?.constructor.name
       return (
-        <span
-          className={cn(
-            constr !== "Object" && "font-bold",
-            "text-purple-700 opacity-50 dark:text-purple-300",
-          )}
-        >
+        <span className={cn(constr !== "Object" && "font-semibold", "text-accent-text")}>
           {constr}
         </span>
       )
     }
-    return <span className="text-purple-700 opacity-50 dark:text-purple-300">{typeof value}</span>
+    return <span className="text-accent-text">{typeof value}</span>
   })()
 
   const childrenFrag = (() => {
@@ -111,30 +102,34 @@ function PropertyNode({ name, value }: PropertyNodeProps) {
     }
 
     const Caret = open ? IconCaretDownFilled : IconCaretRightFilled
-    const ariaLabel = open ? "Collapse" : "Expand"
 
     return (
       <span className="inline-flex items-center">
-        <Caret className="mr-1" aria-label={ariaLabel} size={12} />
+        <Caret className="mr-1" aria-hidden="true" size={12} />
       </span>
     )
   })()
 
   return (
-    <li
-      className="pl-5"
-      onClick={e => {
-        e.stopPropagation()
-        toggleOpen()
-      }}
-      role="button"
-      tabIndex={0}
-    >
-      <span className="inline-flex items-center">
-        {caretFrag}
-        {nameFrag}
-        {typeFrag}
-      </span>
+    <li className="pl-5">
+      {isExpandable ? (
+        <button
+          type="button"
+          aria-expanded={open}
+          onClick={toggleOpen}
+          className="inline-flex items-center text-left"
+        >
+          {caretFrag}
+          {nameFrag}
+          {typeFrag}
+        </button>
+      ) : (
+        <span className="inline-flex items-center">
+          {caretFrag}
+          {nameFrag}
+          {typeFrag}
+        </span>
+      )}
       {childrenFrag}
     </li>
   )
@@ -148,7 +143,7 @@ interface ObjectTreeProps {
 export default function ObjectTree({ name, value }: ObjectTreeProps) {
   return (
     <figure
-      className="overflow-x-auto py-5 font-mono whitespace-nowrap"
+      className="my-6 overflow-x-auto rounded-lg border border-line bg-subtle p-3 font-mono text-sm leading-6 whitespace-nowrap text-fg"
       aria-label="An object tree."
     >
       <ul>

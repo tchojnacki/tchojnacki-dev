@@ -1,20 +1,40 @@
 ---
+import { getImage } from "astro:assets"
+
 import { getProjects, type Project } from "~/content"
 
-import ProjectCard from "./ProjectCard.astro"
+import type { ProjectCardData } from "./ProjectCard"
+import ProjectListInner from "./ProjectListInner"
 
 interface Props {
   heading: number
+  priority?: boolean
   filter?: (project: Project) => boolean
+  class?: string
 }
 
-const { heading, filter } = Astro.props
+const { heading, priority = false, filter, class: className } = Astro.props
 
-const projects = (await getProjects()).filter(p => !filter || filter(p))
+const projects: ProjectCardData[] = await Promise.all(
+  (await getProjects())
+    .filter(p => !filter || filter(p))
+    .map(async ({ image, ...project }) => {
+      const img = await getImage({ src: image, layout: "constrained" })
+      const { width, height } = image
+      const hidden = Math.max(0, Math.floor(100 - (100 * width) / ((4 / 3) * height)))
+      return {
+        ...project,
+        img: {
+          src: img.src,
+          srcSet: img.srcSet.attribute,
+          sizes: img.attributes["sizes"] as string | undefined,
+          width,
+          height,
+        },
+        shotDuration: hidden * 80,
+      }
+    }),
+)
 ---
 
-<ul class="flex flex-col items-center gap-8 px-2 py-8 sm:gap-16 lg:px-16">
-  {projects.map((project, i) => (
-    <ProjectCard {heading} {project} flipped={i % 2 === 1} />
-  ))}
-</ul>
+<ProjectListInner {projects} {heading} {priority} {className} />

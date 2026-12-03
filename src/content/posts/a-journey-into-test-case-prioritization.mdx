@@ -7,24 +7,24 @@ skills: []
 tags: ["tcp", "testing", "research"]
 ---
 
-import Link from "~/components/common/Link"
 import Cite from "@post/Cite"
-import Sources from "@post/Sources.astro"
-import ApproachCombinators from "@post/test-case-prioritization/ApproachCombinators.astro"
+import PaperLinks from "@post/PaperLinks"
+import Sources from "@post/Sources"
+import ApproachCombinators from "@post/test-case-prioritization/ApproachCombinators"
 import DefinitionExample from "@post/test-case-prioritization/DefinitionExample"
 
 
 A paper on test case prioritization that I co-authored was recently published in the 194th volume of
 [Information and Software Technology](https://www.sciencedirect.com/journal/information-and-software-technology).
-The article, titled "_Test case prioritization: A systematic review using snowballing and TCPFramework with approach combinators_",
+The article, titled _"Test case prioritization: A systematic review using snowballing and TCPFramework with approach combinators"_,
 builds on my master's thesis, which my supervisor and I refined further over the past few months.
 
 The paper is available through Elsevier or as a preprint on arXiv:
 
-<div className='flex flex-wrap justify-evenly gap-2 py-2'>
-  <Link href="https://doi.org/10.1016/j.infsof.2026.108062">10.1016/j.infsof.2026.108062</Link>
-  <Link href="https://doi.org/10.48550/arXiv.2603.00183">10.48550/arXiv.2603.00183</Link>
-</div>
+<PaperLinks links={[
+  { href: "https://doi.org/10.1016/j.infsof.2026.108062", label: "Article", qualifier: "Elsevier" },
+  { href: "https://doi.org/10.48550/arXiv.2603.00183", label: "Preprint", qualifier: "arXiv" },
+]} />
 
 # What is test case prioritization?
 

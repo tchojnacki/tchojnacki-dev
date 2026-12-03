@@ -6,11 +6,11 @@
   "links": [{ "type": "repository", "href": "https://github.com/tchojnacki/SteamEngine" }],
   "parts": [
     {
-      "name": "Front end",
+      "name": "Front End",
       "skillIds": ["react", "typescript", "react-router", "css"]
     },
     {
-      "name": "Back end",
+      "name": "Back End",
       "skillIds": ["meilisearch", "fastapi", "python", "postgres"]
     },
     {

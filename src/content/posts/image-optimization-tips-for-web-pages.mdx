@@ -6,10 +6,10 @@ abstract: "I recently reduced the total image transfer size for the entire Proje
 skills: ["astro", "html"]
 tags: []
 ---
-import Banner from '@post/Banner.astro'
+import Banner from '@post/Banner'
 import Cite from "@post/Cite"
-import Sources from "@post/Sources.astro"
-import SizeFigure from "@post/image-optimization/SizeFigure.astro"
+import Sources from "@post/Sources"
+import SizeFigure from "@post/image-optimization/SizeFigure"
 
 I recently reduced the total image transfer size for the entire [Projects](/projects) subpage by 93%
 (36&nbsp;MB to 2.5&nbsp;MB) and the initial-load image transfer size by over 99% (36&nbsp;MB to 0.2&nbsp;MB).
@@ -87,7 +87,7 @@ is also the default value). This signals that the image will always take the ful
 />
 ```
 
-Additionally, the [`<picture>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/picture) element can be used to
+Additionally, the [`<picture>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/picture) element can be used to
 provide different images for different screen sizes but also to provide fallbacks for browsers that do not support modern formats.
 
 <Banner kind="info">
@@ -114,7 +114,7 @@ and rendering of the images, improving user experience and Core Web Vitals perfo
 
 Some modern static site generators provide built-in image optimization features, streamlining the process of format conversion,
 compression, and responsive images. For instance, we have Next.js's [`Image`](https://nextjs.org/docs/pages/api-reference/components/image),
-Nuxt's [`NuxtImage`](https://image.nuxt.com/usage/nuxt-img), and Astro's [`Image`](https://docs.astro.build/en/reference/modules/astro-assets/#image-).
+Nuxt's [`NuxtImage`](https://nuxt.com/modules/image/usage/nuxt-img), and Astro's [`Image`](https://docs.astro.build/en/reference/modules/astro-assets/#image-).
 
 For a long time, this Astro component was not used on the project page, as each project card forms a React
 [island](https://docs.astro.build/en/concepts/islands) to allow for interactivity. While Astro components can use React components,

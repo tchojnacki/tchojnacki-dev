@@ -12,7 +12,7 @@ export type Skill = {
   description: string
 }
 
-export type ProjectTag = CollectionEntry<"projects">["data"]["tags"][number]
+type ProjectTag = CollectionEntry<"projects">["data"]["tags"][number]
 export type ProjectLink = CollectionEntry<"projects">["data"]["links"][number]
 type ProjectPart = { name: string; skills: Skill[]; tags: ProjectTag[]; small: boolean }
 export type Project = {

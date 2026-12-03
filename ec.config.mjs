@@ -14,9 +14,10 @@ export default defineEcConfig({
   },
   plugins: [pluginLineNumbers()],
   styleOverrides: {
+    borderRadius: "0.5rem",
     codeFontSize: "0.875rem",
-    codePaddingBlock: "0.5rem",
-    codePaddingInline: "0.5rem",
+    codePaddingBlock: "0.75rem",
+    codePaddingInline: "1rem",
     frames: {
       copyIcon: createInlineSvgUrl(COPY_SVG),
       shadowColor: "none",

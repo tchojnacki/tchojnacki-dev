@@ -114,4 +114,4 @@ Storybook documents the components written in React (due to [technical limitatio
 pnpm storybook
 ```
 
-![Storybook showing the TechSphere component.](./.github/storybook.png)
+![Storybook showing the mobile navigation menu.](./.github/storybook.png)

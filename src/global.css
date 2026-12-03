@@ -2,89 +2,187 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+ * Two-layer palette:
+ *   primitives  --n-* (neutral), --p-* (primary, teal), --s-* (secondary, tangerine-coral)
+ *   semantic    --canvas, --fg, --accent, ... mapped from primitives per theme
+ * Markup only uses semantic tokens (bg-canvas, text-fg-muted, border-line, ...).
+ */
 @theme inline {
-  --font-sans: var(--font-inter);
-}
-
-@theme {
   --color-*: initial;
-  --color-neutral-0: #ffffff;
-  --color-neutral-100: #f5f5f5;
-  --color-neutral-200: #e5e5e5;
-  --color-neutral-400: #a3a3a3;
-  --color-neutral-600: #525252;
-  --color-neutral-800: #262626;
-  --color-neutral-900: #171717;
-  --color-neutral-1000: #000000;
-  --color-indigo-100: #e7edff;
-  --color-indigo-300: #a5b4fc;
-  --color-indigo-500: #6366f1;
-  --color-indigo-600: #4f46e5;
-  --color-indigo-700: #4338ca;
-  --color-indigo-900: #201e51;
-  --color-neudigo-50: #f7f9ff;
-  --color-neudigo-950: #14122b;
-  --color-purple-300: #d8b4fe;
-  --color-purple-700: #7e22ce;
-  --color-amber-500: #f59e0b;
-  --color-sky-500: #0ea5e9;
-  --color-chart-orange: #fe5b1f;
-  --color-chart-blue: #0074d9;
-  --color-ghd-background: #24292e;
-  --color-ghd-border: #1b1f23;
-  --color-ghl-background: #ffffff;
-  --color-ghl-border: #e1e4e8;
 
-  --font-weight-*: initial;
-  --font-weight-normal: 400;
-  --font-weight-bold: 600;
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-subtle: var(--subtle);
+  --color-band: var(--band);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-text: var(--accent-text);
+  --color-on-accent: var(--on-accent);
+  --color-accent-2-text: var(--accent-2-text);
+  --color-accent-2-soft: var(--accent-2-soft);
+  --color-overlay: var(--overlay);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-transparent: transparent;
+  --color-current: currentColor;
 
-  --spacing-nav-height: 4rem;
-  --spacing-reading: 70ch;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, monospace;
 }
 
-@utility centered-header {
-  box-sizing: content-box;
-  max-width: var(--spacing-reading);
-  margin: 0 auto;
-  padding: 2rem 1.5rem;
+:root {
+  --n-50: #f9fafb;
+  --n-100: #f3f4f6;
+  --n-200: #e5e6e8;
+  --n-300: #d2d4d7;
+  --n-400: #9fa2a4;
+  --n-500: #707377;
+  --n-600: #515458;
+  --n-700: #3d4044;
+  --n-800: #24272a;
+  --n-900: #171a1d;
+  --n-950: #0c0f11;
+
+  --p-50: #edfefb;
+  --p-100: #d1fbf4;
+  --p-200: #a9f5ea;
+  --p-300: #64ecdd;
+  --p-400: #0bd6c6;
+  --p-500: #00bcad;
+  --p-600: #09978b;
+  --p-700: #087970;
+  --p-800: #01635b;
+  --p-900: #09534c;
+  --p-950: #003732;
+
+  --s-50: #fef8f5;
+  --s-100: #ffede2;
+  --s-200: #ffd8c2;
+  --s-300: #ffbf99;
+  --s-400: #ff9b5b;
+  --s-500: #ff7f0e;
+  --s-600: #dd6c04;
+  --s-700: #b15501;
+  --s-800: #8e4300;
+  --s-900: #753601;
+  --s-950: #401b01;
+
+  --canvas: #ffffff;
+  --surface: #ffffff;
+  --subtle: var(--n-100);
+  --band: color-mix(in oklab, var(--p-50) 15%, var(--n-50));
+  --line: var(--n-200);
+  --line-strong: var(--n-300);
+  --fg: var(--n-950);
+  --fg-muted: var(--n-600);
+  --fg-subtle: color-mix(in oklab, var(--n-500) 50%, var(--n-600));
+  --accent: var(--p-700);
+  --accent-hover: var(--p-800);
+  --accent-text: var(--p-700);
+  --on-accent: #ffffff;
+  --accent-2-text: var(--s-700);
+  --accent-2-soft: var(--s-50);
+  --focus: var(--s-600);
+  --overlay: color-mix(in oklab, var(--n-950) 60%, transparent);
+  --chart-1: var(--p-600);
+  --chart-2: var(--s-600);
 }
 
-@utility social-link {
-  & svg {
-    transform: scale(1.25);
-    height: 100%;
-    width: auto;
-  }
-  & path {
-    transition-duration: 200ms;
-    stroke: var(--color-neutral-600);
-  }
-  &:hover path {
-    stroke: var(--color-neutral-900);
-  }
-  @variant dark {
-    & path {
-      stroke: var(--color-neutral-400);
-    }
-    &:hover path {
-      stroke: var(--color-neutral-100);
-    }
-  }
+.dark {
+  --canvas: var(--n-950);
+  --surface: var(--n-900);
+  --subtle: var(--n-800);
+  --band: color-mix(in oklab, var(--n-900) 45%, var(--n-950));
+  --line: color-mix(in oklab, var(--n-800) 85%, var(--n-900));
+  --line-strong: var(--n-700);
+  --fg: var(--n-50);
+  --fg-muted: var(--n-400);
+  --fg-subtle: color-mix(in oklab, var(--n-400) 65%, var(--n-500));
+  --accent: var(--p-700);
+  --accent-hover: var(--p-800);
+  --accent-text: var(--p-400);
+  --on-accent: #ffffff;
+  --accent-2-text: var(--s-300);
+  --accent-2-soft: color-mix(in oklab, var(--s-950) 60%, var(--n-950));
+  --focus: var(--s-500);
+  --overlay: color-mix(in oklab, var(--n-950) 60%, transparent);
+  --chart-1: var(--p-500);
+  --chart-2: var(--s-500);
 }
 
 @layer base {
-  * {
-    scroll-behavior: smooth;
+  html {
+    background-color: var(--canvas);
+    color: var(--fg);
+    color-scheme: light;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-padding-top: calc(3.5rem + 1px);
   }
 
-  /* https://tailwindcss.com/docs/upgrade-guide#buttons-use-the-default-cursor */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
   button:not(:disabled),
   [role="button"]:not(:disabled) {
     cursor: pointer;
   }
 
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  :where(a, button, article) {
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+    transition-duration: 150ms;
+    transition-timing-function: ease-out;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where(a, button, article) {
+      transition-duration: 0ms;
+    }
+  }
+
   body:has(dialog[open]) {
     overflow: hidden;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--accent) 30%, transparent);
+  }
+}
+
+/* project card: while the card is hovered, scroll the full-page capture until its bottom meets the frame's */
+.shot img {
+  object-position: 50% 0%;
+  transition: object-position 0.6s ease-out;
+}
+
+.shot:hover img,
+.shot:focus-within img {
+  object-position: 50% 100%;
+  transition-duration: var(--shot-duration, 4s);
+  transition-timing-function: ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shot:hover img,
+  .shot:focus-within img {
+    object-position: 50% 0%;
   }
 }

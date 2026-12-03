@@ -1,5 +1,8 @@
+import { IconRefresh } from "@tabler/icons-react"
 import { range, sum } from "es-toolkit"
 import { useState } from "react"
+
+import { buttonClass } from "~/lib/button"
 
 import PermArrows from "./PermArrows"
 import { CASE_HEIGHT_PX, CASE_PX_PER_S } from "./TestCase"
@@ -55,7 +58,7 @@ export default function DefinitionExample() {
   const newFails = perm.map(i => oldFails[i]!)
 
   return (
-    <figure className="my-2">
+    <figure className="my-8 rounded-xl border border-line bg-surface p-4">
       <svg
         viewBox={`${-MARGIN_PX} ${-MARGIN_PX} ${TOTAL_TIME_S * CASE_PX_PER_S + 2 * MARGIN_PX} ${4 * CASE_HEIGHT_PX + 2 * MARGIN_PX}`}
         role="img"
@@ -82,8 +85,9 @@ export default function DefinitionExample() {
           onClick={() => {
             setRound(r => r + 1)
           }}
-          className="rounded-lg bg-indigo-600 p-2 leading-none text-neutral-0 duration-200 select-none hover:bg-indigo-500 active:scale-95"
+          className={buttonClass({ variant: "primary" })}
         >
+          <IconRefresh size={16} stroke={1.75} aria-hidden="true" />
           Regenerate
         </button>
       </div>

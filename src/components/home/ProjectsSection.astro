@@ -1,17 +1,16 @@
 ---
-import CtaButton from "~/components/common/CtaButton"
-import SectionHeader from "~/components/common/SectionHeader.astro"
+import Section from "~/components/common/Section"
+import SectionHeader from "~/components/common/SectionHeader"
 import ProjectList from "~/components/projects/ProjectList.astro"
 import { featuredProjects } from "~/consts/featured"
 import type { Project } from "~/content"
-
-const filter = (project: Project) => featuredProjects.includes(project.id)
 ---
 
-<section>
-  <SectionHeader text="Featured projects" />
-  <ProjectList heading={3} {filter} />
-  <div class="mb-4 flex justify-center">
-    <CtaButton label="View all projects" action="/projects" />
-  </div>
-</section>
+<Section id="featured-projects">
+  <SectionHeader
+    id="featured-projects"
+    title="Featured projects"
+    viewAll={{ href: "/projects", label: "View all projects" }}
+  />
+  <ProjectList heading={3} filter={(p: Project) => featuredProjects.includes(p.id)} class="mt-8" />
+</Section>

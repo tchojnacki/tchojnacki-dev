@@ -19,10 +19,10 @@ export default function LossFigure({ losses }: LossFigureProps) {
       <Chart
         elements={[
           { type: "axes", lineWidth: 0.02 },
-          { type: "path", color: "orange", data },
+          { type: "path", color: "secondary", data },
         ]}
       />
-      <figcaption className="text-center">
+      <figcaption className="mt-2 text-center text-sm text-fg-subtle tabular-nums">
         Loss{loss === undefined ? null : ` = ${loss.toFixed(5)}`}
       </figcaption>
     </figure>

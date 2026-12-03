@@ -1,5 +1,3 @@
-import { cn } from "~/lib/cn"
-
 import styles from "./TestCase.module.css"
 
 export const CASE_HEIGHT_PX = 100
@@ -31,22 +29,19 @@ export default function TestCase({
         "--duration": `${duration}s`,
         "--delay": `${delay}s`,
       }}
-      className={cn(
-        "[--fail-color:#ff6467] [--pass-color:#b9f8cf] [--progress-color:#8ec5ff]",
-        "dark:[--fail-color:#9f0712] dark:[--pass-color:#002c22] dark:[--progress-color:#1447e6]",
-      )}
+      className="[--fail-color:color-mix(in_oklab,var(--chart-2)_45%,var(--surface))] [--pass-color:color-mix(in_oklab,var(--chart-1)_35%,var(--surface))] [--progress-color:var(--line-strong)]"
     >
-      <rect {...d} className="fill-indigo-100 dark:fill-indigo-900" />
+      <rect {...d} className="fill-subtle" />
       <rect {...d} className={styles["animateTcpProgress"]} />
       <rect {...d} className={fail ? styles["animateTcpFail"] : styles["animateTcpPass"]} />
-      <rect {...d} className="fill-transparent stroke-[#626264] stroke-3 dark:stroke-[#a7a6ae]" />
+      <rect {...d} className="fill-transparent stroke-fg-subtle stroke-3" />
       <text
         x={d.width / 2}
         y={d.height / 2}
         textAnchor="middle"
         dominantBaseline="middle"
         fontSize="24"
-        className="fill-[currentColor]"
+        className="fill-current"
       >
         {name}
       </text>

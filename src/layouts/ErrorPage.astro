@@ -1,7 +1,8 @@
 ---
-import { cn } from "~/lib/cn"
+import { IconHome } from "@tabler/icons-react"
 
-import styles from "./ErrorPage.module.css"
+import { buttonClass } from "~/lib/button"
+
 import Layout from "./Layout.astro"
 
 interface Props {
@@ -12,19 +13,14 @@ const { code } = Astro.props
 ---
 
 <Layout name={code.toString()}>
-  <main class="-mt-(--spacing-nav-height) grid min-h-screen place-items-center p-6">
-    <header class="text-center">
-      <h1
-        class={cn(
-          "mb-4 text-6xl font-bold text-indigo-700 dark:text-indigo-300",
-          styles["animateErrorShake"],
-        )}
-      >
-        {code}
-      </h1>
-      <h2 class="text-3xl">
-        <slot />
-      </h2>
-    </header>
+  <main id="content" class="mx-auto w-full max-w-6xl px-6 py-24">
+    <h1 class="text-6xl font-semibold tracking-[-0.035em] text-fg tabular-nums">{code}</h1>
+    <p class="mt-3 text-xl text-fg-muted">
+      <slot />
+    </p>
+    <a href="/" class={buttonClass({ variant: "primary", size: "lg", className: "mt-8" })}>
+      <IconHome size={18} stroke={1.75} aria-hidden="true" />
+      Back Home
+    </a>
   </main>
 </Layout>
