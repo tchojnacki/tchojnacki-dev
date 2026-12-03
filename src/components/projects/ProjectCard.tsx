@@ -76,7 +76,7 @@ export default function ProjectCard({ project, heading, priority = false }: Proj
       )}
     >
       <div className="grid md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-        <div className="relative aspect-4/3 overflow-hidden border-b border-line bg-subtle md:border-r md:border-b-0">
+        <div className="relative overflow-hidden border-b border-line bg-subtle before:block before:aspect-4/3 before:content-[''] md:border-r md:border-b-0">
           <img
             src={project.img.src}
             srcSet={project.img.srcSet}

@@ -27,7 +27,7 @@ export default function LandingInner({ sphere, hiring, openToWork = false }: Lan
     <section className="mx-auto grid w-full max-w-6xl items-center gap-8 px-6 py-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:py-10">
       <div>
         <p className="text-lg text-fg-muted">Hello, my name is</p>
-        <h1 className="mt-2 text-5xl font-semibold tracking-[-0.035em] text-fg sm:text-6xl">
+        <h1 className="mt-2 text-4xl font-semibold tracking-[-0.035em] text-fg sm:text-6xl">
           Tomasz Chojnacki
         </h1>
         <p className="mt-5 max-w-md text-xl leading-relaxed text-fg-muted">
@@ -66,7 +66,7 @@ export default function LandingInner({ sphere, hiring, openToWork = false }: Lan
           </div>
         </div>
       </div>
-      <div className="grid h-[min(20rem,80vw)] w-full items-center justify-items-start text-accent-text lg:h-[26rem] lg:justify-items-center">
+      <div className="grid h-[min(20rem,80vw)] w-full items-center justify-items-center text-accent-text sm:justify-items-start lg:h-[26rem] lg:justify-items-center">
         {sphere}
       </div>
     </section>
