@@ -55,7 +55,10 @@ export default function Experiment({ children }: PropsWithChildren) {
   }
 
   return (
-    <figure aria-label="The interactive neural network experiment.">
+    <figure
+      aria-label="The interactive neural network experiment."
+      className="my-8 rounded-xl border border-line bg-surface p-4"
+    >
       <PromptBlock>
         const model = new Network(2,{" "}
         <Select
@@ -75,7 +78,7 @@ export default function Experiment({ children }: PropsWithChildren) {
           disabled={disabled}
         />
         ); <br className="mb-2 sm:hidden" />
-        <Button text="RESET" onClick={reset} disabled={disabled} />
+        <Button text="Reset" onClick={reset} disabled={disabled} />
       </PromptBlock>
       <ObjectTree name="model" value={model} />
       {children}
@@ -107,7 +110,7 @@ export default function Experiment({ children }: PropsWithChildren) {
           <Fragment key={n}>
             {" "}
             <Button
-              text={`RUN x${n}`}
+              text={`Run ×${n}`}
               onClick={() => {
                 void run(n)
               }}
@@ -119,10 +122,10 @@ export default function Experiment({ children }: PropsWithChildren) {
       <progress
         value={progress ?? 1}
         max={1}
-        className="w-full rounded-md"
+        className="my-4 block h-2 w-full appearance-none overflow-hidden rounded-full bg-subtle [&::-moz-progress-bar]:bg-accent [&::-webkit-progress-bar]:bg-subtle [&::-webkit-progress-value]:bg-accent"
         aria-label="Network training progress."
       />
-      <div className="my-2 grid grid-cols-2 gap-4 *:w-full sm:grid-cols-4 sm:gap-2">
+      <div className="mt-4 grid grid-cols-2 gap-4 *:w-full sm:grid-cols-4 sm:gap-3">
         <DiffCanvases model={model} losses={losses} />
         <LossFigure losses={losses} />
       </div>

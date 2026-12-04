@@ -1,54 +1,66 @@
 ---
 import PostList from "~/components/blog/list/PostList.astro"
-import SectionHeader from "~/components/common/SectionHeader.astro"
-import Wave from "~/components/common/Wave.astro"
+import PageHeader from "~/components/common/PageHeader"
+import Section from "~/components/common/Section"
+import SectionHeader from "~/components/common/SectionHeader"
 import ProjectList from "~/components/projects/ProjectList.astro"
-import SkillCard from "~/components/skills/SkillCard.astro"
 import SkillCardWrapper from "~/components/skills/SkillCardWrapper.astro"
 import SkillIcon from "~/components/skills/SkillIcon"
-import { getProjects, getSkillById, getSkills, pathsFrom, type Post, type Project } from "~/content"
+import {
+  getPosts,
+  getProjects,
+  getSkillById,
+  getSkills,
+  pathsFrom,
+  type Post,
+  type Project,
+} from "~/content"
 import Layout from "~/layouts/Layout.astro"
 import { calculateRelatedSkills } from "~/lib/relatedSkills"
 
 export const getStaticPaths = pathsFrom(getSkills, ({ id }) => ({ params: { id } }))
 
-const skillList = await getSkills()
-const projectList = await getProjects()
+const [skill, skills, projects, posts] = await Promise.all([
+  getSkillById(Astro.params.id),
+  getSkills(),
+  getProjects(),
+  getPosts(),
+])
+const related = calculateRelatedSkills(skills, projects)[skill.id] ?? []
 
-const skill = await getSkillById(Astro.params.id)
-const relatedSkills = calculateRelatedSkills(skillList, projectList)
+const usesSkill = (post: Post) => post.data.skills.some(s => s.id === skill.id)
+const inProject = (project: Project) =>
+  project.parts.some(part => part.skills.some(({ id }) => id === skill.id))
+
+const hasPosts = posts.some(usesSkill)
+const hasProjects = projects.some(inProject)
 ---
 
 <Layout name={`${skill.name} - Skills`} description={skill.description}>
-  <main class="min-h-screen">
-    <header class="centered-header">
-      <h1 class="flex items-center gap-4 pb-4 text-3xl sm:text-4xl">
-        {skill.name}
-        <SkillIcon {skill} className="h-[0.75em]" decoration />
-      </h1>
-      <p>{skill.description}</p>
-    </header>
-    <section class="mx-auto max-w-[calc(var(--spacing-reading)+3rem)]">
-      <PostList heading={3} filter={(p: Post) => p.data.skills.some(s => s.id === skill.id)} />
-    </section>
-    <Wave />
-    <section class="bg-indigo-100 dark:bg-indigo-900">
-      <SectionHeader text="Related skills" />
-      <SkillCardWrapper>
-        {relatedSkills[skill.id]!.map(skillId => (
-          <SkillCard {skillId} />
-        ))}
-      </SkillCardWrapper>
-    </section>
-    <Wave inverted />
-    <section>
-      <SectionHeader text="Related projects" />
-      <ProjectList
-        heading={3}
-        filter={(project: Project) =>
-          project.parts.some(part => part.skills.some(({ id }) => id === skill.id))
-        }
-      />
-    </section>
+  <main id="content">
+    <PageHeader title={skill.name} lead={skill.description}>
+      <span slot="titleContent" class="flex items-center gap-4">
+        <SkillIcon {skill} className="size-8 shrink-0 sm:size-10" decoration />
+        <span class="min-w-0 [overflow-wrap:anywhere]">{skill.name}</span>
+      </span>
+    </PageHeader>
+    {hasPosts && (
+      <Section id="posts">
+        <SectionHeader id="posts" title="Posts" />
+        <PostList heading={3} filter={usesSkill} class="mt-3" />
+      </Section>
+    )}
+    {related.length > 0 && (
+      <Section id="related-skills" band>
+        <SectionHeader id="related-skills" title="Related skills" />
+        <SkillCardWrapper skillIds={related} class="mt-8" />
+      </Section>
+    )}
+    {hasProjects && (
+      <Section id="projects">
+        <SectionHeader id="projects" title="Projects" />
+        <ProjectList heading={3} priority filter={inProject} class="mt-8" />
+      </Section>
+    )}
   </main>
 </Layout>

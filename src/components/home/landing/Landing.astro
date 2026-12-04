@@ -1,65 +1,24 @@
 ---
-import {
-  IconBrandGithub,
-  IconBrandGitlab,
-  IconBrandLinkedin,
-  IconFileCv,
-} from "@tabler/icons-react"
-
-import Wave from "~/components/common/Wave.astro"
 import { techSphereSkills } from "~/consts/featured"
 import { openToWork } from "~/consts/hiring"
-import { github, gitlab, linkedin, resume } from "~/consts/socials"
 import { getSkillById } from "~/content"
-import { cn } from "~/lib/cn"
 
-import HiringDialog from "./HiringDialog"
-import SocialLink from "./SocialLink.astro"
+import HiringDialog from "./HiringDialog.astro"
+import LandingInner from "./LandingInner"
 import TechSphere from "./TechSphere"
-import WavingEmoji from "./WavingEmoji"
 
 const skillNames = await Promise.all(
   techSphereSkills.map(async id => (await getSkillById(id)).name),
 )
 ---
 
-<header
-  class={cn(
-    "relative grid min-h-[calc(min(100vh,64rem)-var(--spacing-nav-height))] grid-cols-1 grid-rows-[repeat(3,auto)] place-items-center [grid-template-areas:'text''sphere''.']",
-    "lg:grid-cols-[minmax(0,1fr)_repeat(2,minmax(0,48rem))_minmax(0,1fr)] lg:grid-rows-[1fr_repeat(2,10vh)] lg:[grid-template-areas:'._text_sphere_.''._._sphere_.''._._._.']",
-  )}
->
-  <section class="place-self-center p-6 text-center [grid-area:text] lg:text-left">
-    <p class="text-2xl font-bold">
-      Hello&nbsp;
-      <WavingEmoji client:idle />, my name is
-    </p>
-    <h1 class="text-5xl leading-tight font-bold text-indigo-700 dark:text-indigo-300">
-      Tomasz Chojnacki
-    </h1>
-    <p class="mt-6 mb-12 inline-block text-2xl text-neutral-600 dark:text-neutral-400">
-      I am a full-stack software engineer.
-    </p>
-    <nav class="flex flex-wrap items-center justify-center gap-8 lg:justify-start">
-      <SocialLink {...github}>
-        <IconBrandGithub title={github.label} />
-      </SocialLink>
-      <SocialLink {...gitlab}>
-        <IconBrandGitlab title={gitlab.label} />
-      </SocialLink>
-      <SocialLink {...linkedin}>
-        <IconBrandLinkedin title={linkedin.label} />
-      </SocialLink>
-      <SocialLink {...resume}>
-        <IconFileCv title={resume.label} />
-      </SocialLink>
-      {openToWork ? <HiringDialog client:idle /> : null}
-    </nav>
-  </section>
-  <section class="grid h-full min-h-[75vw] w-full items-center justify-items-center overflow-hidden p-6 [grid-area:sphere] lg:min-h-full lg:items-end">
+<LandingInner openToWork={openToWork}>
+  <Fragment slot="sphere">
     <TechSphere client:idle {skillNames} />
-  </section>
-  <div class="bottom-0 flex h-full w-full flex-col justify-end lg:absolute lg:h-[20vh]">
-    <Wave full />
-  </div>
-</header>
+  </Fragment>
+  {openToWork && (
+    <Fragment slot="hiring">
+      <HiringDialog />
+    </Fragment>
+  )}
+</LandingInner>

@@ -8,8 +8,8 @@ export default {
   decorators: [
     withThemeByClassName({
       themes: {
-        light: "bg-neudigo-50 text-neutral-900",
-        dark: "dark bg-neudigo-950 text-neutral-100",
+        light: "bg-canvas text-fg",
+        dark: "dark bg-canvas text-fg",
       },
       defaultTheme: "dark",
     }),

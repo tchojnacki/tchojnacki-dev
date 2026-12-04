@@ -8,9 +8,13 @@ export default function JsdocSwitch() {
   const $isJsdocShown = useStore(isJsdocShown)
 
   return (
-    <label htmlFor={id} className="mx-auto my-1 flex items-center justify-center gap-2">
+    <label
+      htmlFor={id}
+      className="my-6 flex items-center justify-center gap-2 text-sm text-fg-muted"
+    >
       <input
         type="checkbox"
+        className="size-4 accent-accent"
         id={id}
         name={id}
         checked={$isJsdocShown}

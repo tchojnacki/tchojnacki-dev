@@ -13,6 +13,11 @@ export const linkedin = {
   href: "https://www.linkedin.com/in/tchojnacki",
 }
 
+export const email = {
+  label: "Email",
+  href: "mailto:tomaszchojnacki2001@gmail.com",
+}
+
 export const resume = {
   label: "Resume / CV",
   href: "/cv.pdf",

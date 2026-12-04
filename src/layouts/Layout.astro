@@ -1,5 +1,5 @@
 ---
-import Footer from "~/components/common/Footer.astro"
+import Footer from "~/components/common/Footer"
 import Nav from "~/components/common/nav/Nav.astro"
 
 import Document from "./Document.astro"
@@ -11,6 +11,12 @@ interface Props {
 ---
 
 <Document {...Astro.props}>
+  <a
+    href="#content"
+    class="sr-only rounded-lg bg-accent text-sm font-medium text-on-accent shadow-xs focus:not-sr-only focus:fixed focus:top-2.5 focus:left-4 focus:z-20 focus:inline-flex focus:h-9 focus:items-center focus:px-4"
+  >
+    Skip to content
+  </a>
   <Nav />
   <slot />
   <Footer />

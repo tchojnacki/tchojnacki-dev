@@ -6,11 +6,11 @@
   "links": [{ "type": "repository", "href": "https://github.com/tchojnacki/scripting-tanks" }],
   "parts": [
     {
-      "name": "Front end",
+      "name": "Front End",
       "skillIds": ["threejs", "react", "mantine", "immer", "typescript", "lodash"]
     },
     {
-      "name": "Back end",
+      "name": "Back End",
       "skillIds": ["aspnet", "csharp", "mediatr", "xunitnet"]
     },
     {

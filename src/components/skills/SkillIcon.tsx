@@ -14,7 +14,8 @@ export default function SkillIcon({
   return (
     <svg
       className={className}
-      role={decoration ? "presentation" : "img"}
+      role={decoration ? undefined : "img"}
+      aria-hidden={decoration ? true : undefined}
       viewBox="0 0 24 24"
       xmlns="http://www.w3.org/2000/svg"
     >

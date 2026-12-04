@@ -6,9 +6,9 @@ abstract: "I used this year's Christmas break to finally finish solving all the 
 skills: ["gleam"]
 tags: ["advent-of-code"]
 ---
-import Banner from '@post/Banner.astro'
+import Banner from '@post/Banner'
 import Cite from '@post/Cite'
-import Sources from '@post/Sources.astro'
+import Sources from '@post/Sources'
 
 # Introduction
 
@@ -54,7 +54,7 @@ my comments into different categories.
 
 I won't be going in-depth on the basics, since there are other great resources available online.
 This post would ideally be directed at someone who has already read the
-[Gleam language tour](https://gleam.run/book/tour) at least once.
+[Gleam language tour](https://tour.gleam.run) at least once.
 
 ## The good
 
@@ -158,7 +158,7 @@ fn part2(numbers: List(Int)) -> Int {
   let adapters = process_adapters(numbers)
   let assert Ok(device_joltage) = list.last(adapters)
   // The use expression keeps the code flat,
-  // and cleans up the cache when \`part2\`'s scope ends
+  // and cleans up the cache when `part2`'s scope ends
   use cache <- cache.create() 
   arrangements(device_joltage, adapters, cache)
 }
@@ -167,7 +167,7 @@ fn arrangements(number: Int, adapters: List(Int), cache: Cache(Int, Int)) -> Int
   use <- bool.guard(when: number == 0, return: 1)
   use <- bool.guard(when: !list.contains(adapters, number), return: 0)
   // The use expression "skips" the computation below
-  // if \`number\` is found in cache, otherwise it
+  // if `number` is found in cache, otherwise it
   // calculates the result and saves it in the cache
   use <- cache.memoize(with: cache, this: number)
 
@@ -320,8 +320,8 @@ It seems that the language has a _gleaming_ future ahead of it.
       title: 'About – Advent of Code'
     },
     {
-      href: 'https://gleam.run/book/tour/custom-types.html',
-      title: 'Custom types – The Gleam Book'
+      href: 'https://tour.gleam.run/data-types/custom-types',
+      title: 'Custom types – The Gleam Language Tour'
     },
     {
       href: 'https://gleam.run/news/v0.25-introducing-use-expressions',

@@ -1,5 +1,5 @@
 {
-  "name": "Cloud Coursework",
+  "name": "Cloud Solutions Coursework",
   "description": "Exercises for the Application of Cloud Solutions in Web Applications university course, which I took during my 9th semester. A cloud-based demo web chat application that showcases the integration of various AWS products to create a functional and scalable web application.",
   "image": "~/assets/projects/cloud.jpg",
   "tags": ["academic", "deprecated"],

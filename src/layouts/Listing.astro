@@ -1,19 +1,22 @@
 ---
+import PageHeader from "~/components/common/PageHeader"
 import Layout from "~/layouts/Layout.astro"
 
 interface Props {
   name: string
   description: string
+  lead?: string
+  heading?: string
 }
 
-const { name, description } = Astro.props
+const { name, description, lead, heading = name } = Astro.props
 ---
 
 <Layout {name} {description}>
-  <main class="min-h-screen px-6 py-16 text-center">
-    <h1 class="pb-8 text-3xl font-bold text-neutral-1000 dark:text-neutral-0">{name}</h1>
-    <nav>
-      <slot />
-    </nav>
+  <main id="content">
+    <PageHeader title={heading} {...(lead !== undefined && { lead })}>
+      <slot name="header" />
+    </PageHeader>
+    <slot />
   </main>
 </Layout>

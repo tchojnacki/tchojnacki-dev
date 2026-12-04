@@ -1,21 +1,16 @@
 ---
 import PostList from "~/components/blog/list/PostList.astro"
-import CtaButton from "~/components/common/CtaButton"
-import SectionHeader from "~/components/common/SectionHeader.astro"
+import Section from "~/components/common/Section"
+import SectionHeader from "~/components/common/SectionHeader"
 import { featuredPosts } from "~/consts/featured"
 import type { Post } from "~/content"
-
-const filter = (post: Post) => featuredPosts.includes(post.id)
 ---
 
-<section>
-  <SectionHeader text="Featured posts" />
-  <div class="flex justify-center py-4">
-    <div>
-      <PostList heading={3} {filter} />
-    </div>
-  </div>
-  <div class="mb-4 flex justify-center">
-    <CtaButton label="View all posts" action="/blog" />
-  </div>
-</section>
+<Section id="featured-posts">
+  <SectionHeader
+    id="featured-posts"
+    title="Featured posts"
+    viewAll={{ href: "/blog", label: "View all posts" }}
+  />
+  <PostList heading={3} filter={(p: Post) => featuredPosts.includes(p.id)} class="mt-3" />
+</Section>

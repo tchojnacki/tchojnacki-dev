@@ -1,15 +1,15 @@
 import { Fragment } from "react"
 
-type SeriesColor = "orange" | "blue"
+type SeriesColor = "primary" | "secondary"
 
 const fillColors = {
-  orange: "fill-chart-orange stroke-none",
-  blue: "fill-chart-blue stroke-none",
+  primary: "fill-chart-1 stroke-none",
+  secondary: "fill-chart-2 stroke-none",
 }
 
 const strokeColors = {
-  orange: "stroke-chart-orange fill-none",
-  blue: "stroke-chart-blue fill-none",
+  primary: "stroke-chart-1 fill-none",
+  secondary: "stroke-chart-2 fill-none",
 }
 
 type ChartElement =
@@ -25,39 +25,46 @@ type ChartElement =
   | { type: "path"; color: SeriesColor; data?: [number, number][]; lineWidth?: number }
 
 type ChartProps = {
+  title?: string
   xMin?: number
   xMax?: number
   yMin?: number
   yMax?: number
   defaultLineWidth?: number
   defaultRadius?: number
+  padding?: number
   elements?: ChartElement[]
 }
 
 export default function Chart({
+  title,
   xMin = 0,
   xMax = 1,
   yMin = 0,
   yMax = 1,
   defaultLineWidth = 0.01,
   defaultRadius = 0.05,
+  padding = 0.05,
   elements = [],
 }: ChartProps) {
   const xSpan = xMax - xMin
   const ySpan = yMax - yMin
+  const xPad = xSpan * padding
+  const yPad = ySpan * padding
 
   return (
     <svg
-      viewBox={`${xMin} ${yMin} ${xSpan} ${ySpan}`}
-      className="-scale-y-100 bg-ghl-background dark:bg-ghd-background"
+      viewBox={`${xMin - xPad} ${yMin - yPad} ${xSpan + 2 * xPad} ${ySpan + 2 * yPad}`}
+      className="-scale-y-100 rounded-lg border border-line bg-surface"
+      {...(title === undefined ? { "aria-hidden": true } : { role: "img" })}
     >
-      <title>A line chart.</title>
+      {title !== undefined && <title>{title}</title>}
       {elements.map((element, fi) => {
         switch (element.type) {
           case "axes": {
             const { tickSize = 0, lineWidth = defaultLineWidth } = element
             const props = {
-              className: "stroke-[#555555] dark:stroke-[#666666] fill-none",
+              className: "stroke-fg-subtle fill-none",
               strokeWidth: String(lineWidth),
             }
             return (

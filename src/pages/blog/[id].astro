@@ -1,14 +1,14 @@
 ---
 import { render } from "astro:content"
+import { sortBy } from "es-toolkit"
 
-import HiringBanner from "~/components/blog/template/HiringBanner.astro"
+import HiringBanner from "~/components/blog/template/HiringBanner"
 import PostFooter from "~/components/blog/template/PostFooter.astro"
-import PostHeader from "~/components/blog/template/PostHeader.astro"
+import PostHeader from "~/components/blog/template/PostHeader"
 import { typography } from "~/components/blog/template/typography"
+import { openToWork, statement } from "~/consts/hiring"
 import { getPosts, pathsFrom, type Post } from "~/content"
 import Layout from "~/layouts/Layout.astro"
-
-import "katex/dist/katex.min.css"
 
 export const getStaticPaths = pathsFrom(getPosts, post => ({
   params: { id: post.id },
@@ -24,30 +24,47 @@ const {
   Content,
   remarkPluginFrontmatter: { readingTime },
 } = await render(post)
+
+const tags = sortBy(
+  [
+    ...post.data.skills.map(s => ({ tag: s.id, href: `/skills/${s.id}` })),
+    ...post.data.tags.map(t => ({ tag: t, href: `/tags/${t}` })),
+  ],
+  ["tag"],
+)
 ---
 
 <Layout name={post.data.title} description={post.data.abstract}>
-  <main class="min-h-screen">
+  <main id="content">
     <article itemscope itemtype="https://schema.org/BlogPosting">
-      <PostHeader {post} {readingTime} />
-      <section class="post-content" itemprop="articleBody text">
-        <Content components={{ ...typography }} />
-        <HiringBanner />
-      </section>
-      <PostFooter id={post.id} />
+      <PostHeader
+        title={post.data.title}
+        author={post.data.author}
+        date={post.data.date}
+        {readingTime}
+        {tags}
+      />
+      <div class="border-t border-line">
+        <section class="post-content pt-12" itemprop="articleBody text">
+          <Content components={{ ...typography }} />
+          <HiringBanner openToWork={openToWork} statement={statement} />
+        </section>
+        <PostFooter id={post.id} />
+      </div>
     </article>
   </main>
 </Layout>
 
 <style>
   .post-content {
-    display: grid;
-    grid-template-columns: 1fr min(var(--spacing-reading), calc(100% - 3rem)) 1fr;
-    grid-column-gap: 1rem;
+    box-sizing: content-box;
+    max-width: 44rem;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
   }
 
-  .post-content > :global(*) {
-    grid-column: 2;
+  .post-content > :global(:first-child) {
+    margin-top: 0;
   }
 
   .post-content > :global(astro-island) {
@@ -55,11 +72,13 @@ const {
   }
 
   .post-content > :global(.post-full-bleed) {
-    width: 100%;
-    grid-column: 1 / -1;
+    position: relative;
+    left: 50%;
+    width: min(72rem, 100vw - 3rem);
+    transform: translateX(-50%);
   }
 
   .post-content > :global(.expressive-code) {
-    margin: 0.5rem 0;
+    margin-block: 1.5rem;
   }
 </style>

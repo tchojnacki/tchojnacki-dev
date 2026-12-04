@@ -1,21 +1,38 @@
 ---
+import { render } from "astro:content"
+
 import { getPosts, type Post } from "~/content"
 
-import PostEntry from "./PostEntry.astro"
+import type { PostEntryData } from "./PostEntry"
+import PostListInner from "./PostListInner"
 
 interface Props {
   heading: number
   length?: number
   filter?: (post: Post) => boolean
+  class?: string
 }
 
-const posts = await getPosts()
-const { heading, length = Infinity, filter } = Astro.props
+const { heading, length = Infinity, filter, class: className } = Astro.props
+
+const posts: PostEntryData[] = await Promise.all(
+  (await getPosts())
+    .filter(p => !filter || filter(p))
+    .slice(0, length)
+    .map(async post => {
+      const { remarkPluginFrontmatter } = await render(post)
+      return {
+        id: post.id,
+        title: post.data.title,
+        date: post.data.date,
+        abstract: post.data.abstract,
+        readingTime: remarkPluginFrontmatter["readingTime"] as number,
+        tags: [...post.data.skills.map(s => s.id), ...post.data.tags].toSorted((a, b) =>
+          a.localeCompare(b),
+        ),
+      }
+    }),
+)
 ---
 
-{posts
-  .filter(p => !filter || filter(p))
-  .slice(0, length)
-  .map(post => (
-    <PostEntry {heading} {post} />
-  ))}
+<PostListInner {posts} {heading} {className} />

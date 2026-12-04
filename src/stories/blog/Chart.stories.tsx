@@ -4,10 +4,10 @@ import Chart from "~/components/blog/post/Chart.tsx"
 
 const meta = {
   component: Chart,
-  title: "Blog/Post/Chart",
+  title: "Blog/Specific/Chart",
   decorators: [
     Story => (
-      <div className="w-reading">
+      <div className="w-[44rem] max-w-full">
         <Story />
       </div>
     ),
@@ -30,7 +30,7 @@ export const Line: Story = {
   args: {
     elements: [
       { type: "axes", tickSize: 0.05 },
-      { type: "line", color: "orange", start: [-3, -3.374], end: [5, 0.411] },
+      { type: "line", color: "secondary", start: [-3, -3.374], end: [5, 0.411] },
     ],
   },
 }
@@ -39,10 +39,10 @@ export const Scatter: Story = {
   args: {
     elements: [
       { type: "axes", tickSize: 0.05 },
-      { type: "scatter", color: "orange", data: [[1, -1.48]] },
+      { type: "scatter", color: "secondary", data: [[1, -1.48]] },
       {
         type: "scatter",
-        color: "blue",
+        color: "primary",
         data: [
           [3.1, -0.6],
           [-0.1, -1.9],
@@ -58,11 +58,11 @@ export const Mixed: Story = {
   args: {
     elements: [
       { type: "axes", tickSize: 0.05 },
-      { type: "line", color: "orange", start: [-3, -3.374], end: [5, 0.411] },
-      { type: "scatter", color: "orange", data: [[1, -1.48]] },
+      { type: "line", color: "secondary", start: [-3, -3.374], end: [5, 0.411] },
+      { type: "scatter", color: "secondary", data: [[1, -1.48]] },
       {
         type: "scatter",
-        color: "blue",
+        color: "primary",
         data: [
           [3.1, -0.6],
           [-0.1, -1.9],

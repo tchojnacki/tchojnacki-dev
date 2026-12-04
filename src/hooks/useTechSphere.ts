@@ -1,5 +1,6 @@
 import { clamp } from "es-toolkit"
-import { useEffect, useRef, type PointerEvent, type TouchEvent } from "react"
+import { useEffect, useRef, useState, useSyncExternalStore } from "react"
+import type { PointerEvent } from "react"
 
 import {
   DAMPING_FACTOR,
@@ -22,6 +23,10 @@ import { useParentSize } from "./useParentSize"
 
 const FONT_SCALE = 0.05
 
+function subscribeToPixelRatio() {
+  return () => {}
+}
+
 type UseTechSphereParams = {
   skillNames: string[]
   prefersReducedMotion?: boolean
@@ -30,6 +35,11 @@ type UseTechSphereParams = {
 export function useTechSphere({ skillNames, prefersReducedMotion = false }: UseTechSphereParams) {
   const { width, height, childRef: canvasRef } = useParentSize<HTMLCanvasElement>()
   const canvasSize = clamp(Math.min(width, height) - 50, 200, 450)
+  const pixelRatio = useSyncExternalStore(
+    subscribeToPixelRatio,
+    () => globalThis.devicePixelRatio,
+    () => 1,
+  )
   const projection = { canvasSize, cameraZ: 2 * canvasSize }
   const sphereRadius = canvasSize * 0.35
   const pointsRef = useRef(initialPositionsOf(skillNames))
@@ -44,9 +54,29 @@ export function useTechSphere({ skillNames, prefersReducedMotion = false }: UseT
   const thetaRef = useRef(0)
   const axisRef = useRef(INITIAL_ROTATION_AXIS)
 
+  const [isVisible, setIsVisible] = useState(true)
+  const styleRef = useRef<{ color: string; fontFamily: string } | null>(null)
+
   useEffect(() => {
     omegaRef.current = prefersReducedMotion ? 0 : INITIAL_ROTATION_SPEED
   }, [prefersReducedMotion])
+
+  useEffect(() => {
+    const canvas = canvasRef.current
+    if (canvas === null) return
+    const intersectionObserver = new IntersectionObserver(([entry]) => {
+      setIsVisible(entry!.isIntersecting)
+    })
+    intersectionObserver.observe(canvas)
+    const themeObserver = new MutationObserver(() => {
+      styleRef.current = null
+    })
+    themeObserver.observe(document.documentElement, { attributeFilter: ["class", "data-theme"] })
+    return () => {
+      intersectionObserver.disconnect()
+      themeObserver.disconnect()
+    }
+  }, [canvasRef])
 
   useAnimationFrame(dt => {
     let epsilon: number
@@ -63,7 +93,7 @@ export function useTechSphere({ skillNames, prefersReducedMotion = false }: UseT
           }))
           thetaRef.current = 0
           axisRef.current = INITIAL_ROTATION_AXIS
-          omegaRef.current = INITIAL_ROTATION_SPEED
+          omegaRef.current = prefersReducedMotion ? 0 : INITIAL_ROTATION_SPEED
           epsilon = 0
           movementStateRef.current = "STABLE"
         }
@@ -76,12 +106,18 @@ export function useTechSphere({ skillNames, prefersReducedMotion = false }: UseT
     if (canvasRef.current === null) return
     const ctx = canvasRef.current.getContext("2d")
     if (ctx === null) return
+    ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)
     ctx.clearRect(0, 0, canvasSize, canvasSize)
 
-    ctx.fillStyle = getComputedStyle(canvasRef.current).color
+    if (styleRef.current === null) {
+      const { color, fontFamily } = getComputedStyle(canvasRef.current)
+      styleRef.current = { color, fontFamily }
+    }
+    const { color, fontFamily } = styleRef.current
+    ctx.fillStyle = color
     ctx.textAlign = "center"
     ctx.textBaseline = "middle"
-    ctx.font = `${Math.ceil(canvasSize * FONT_SCALE)}px sans-serif`
+    ctx.font = `${Math.ceil(canvasSize * FONT_SCALE)}px ${fontFamily}`
 
     for (const { item, position } of pointsRef.current) {
       const scaled = v3scale(position, sphereRadius)
@@ -95,7 +131,7 @@ export function useTechSphere({ skillNames, prefersReducedMotion = false }: UseT
       ctx.fillText(item, 0, 0)
       ctx.restore()
     }
-  })
+  }, isVisible)
 
   function handlePointerDown() {
     dragStartPosRef.current = pointerToSpherePoint(hoverPosRef.current, sphereRadius, projection)
@@ -151,13 +187,12 @@ export function useTechSphere({ skillNames, prefersReducedMotion = false }: UseT
   return {
     canvasRef,
     canvasSize,
+    pixelRatio,
     handlers: {
       onMouseDown: handlePointerDown,
-      onTouchStart: (e: TouchEvent) => {
-        e.preventDefault()
-        handlePointerDown()
-      },
+      onTouchStart: handlePointerDown,
       onPointerUp: handlePointerUp,
+      onPointerCancel: handlePointerUp,
       onPointerLeave: handlePointerUp,
       onPointerMove: handlePointerMove,
     },

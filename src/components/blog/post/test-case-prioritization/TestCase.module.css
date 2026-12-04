@@ -40,3 +40,12 @@
   fill: transparent;
   animation: tcp-fail 300ms ease-in calc(var(--delay) + var(--duration)) forwards;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .animateTcpProgress,
+  .animateTcpPass,
+  .animateTcpFail {
+    animation-duration: 0s;
+    animation-delay: 0s;
+  }
+}

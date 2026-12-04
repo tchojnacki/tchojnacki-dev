@@ -35,6 +35,7 @@ describe(calculateRelatedSkills, () => {
       { id: "react" },
       { id: "typescript" },
       { id: "css" },
+      { id: "docker" },
     ] as Skill[]
     const projectList = [
       {
@@ -48,7 +49,7 @@ describe(calculateRelatedSkills, () => {
 
     const related = calculateRelatedSkills(skillList, projectList)
 
-    expect(related["aspnet"]).toStrictEqual(["csharp", "react", "typescript", "css"])
-    expect(related["react"]).toStrictEqual(["typescript", "css", "aspnet", "csharp"])
+    expect(related["aspnet"]).toStrictEqual(["csharp", "react", "typescript", "css", "docker"])
+    expect(related["react"]).toStrictEqual(["typescript", "css", "aspnet", "csharp", "docker"])
   })
 })

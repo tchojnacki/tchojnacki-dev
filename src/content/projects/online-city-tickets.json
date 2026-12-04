@@ -6,11 +6,11 @@
   "links": [{ "type": "repository", "href": "https://github.com/RustyRipper/online-city-tickets" }],
   "parts": [
     {
-      "name": "Front end",
+      "name": "Front End",
       "skillIds": ["angular", "typescript", "rxjs", "jasmine", "css"]
     },
     {
-      "name": "Back end",
+      "name": "Back End",
       "skillIds": ["spring-boot", "java", "postgres", "junit"]
     },
     {

@@ -35,7 +35,8 @@ export default function DiffCanvases({ model, losses }: DiffCanvasesProps) {
         predCtx.fillStyle = `hsl(0  0% ${lerp(pred, [-0.5, 0.5], [100, 0])}%)`
         predCtx.fillRect(px, py, 1, 1)
 
-        lossCtx.fillStyle = `rgb(${lerp(loss, [0, 1], [0, 255])}, ${lerp(loss, [0, 1], [255, 0])}, 0)`
+        /* teal (p-500) for no loss, coral (s-500) for full loss */
+        lossCtx.fillStyle = `rgb(${lerp(loss, [0, 1], [0, 255])}, ${lerp(loss, [0, 1], [188, 127])}, ${lerp(loss, [0, 1], [173, 14])})`
         lossCtx.fillRect(px, py, 1, 1)
       }
     }
@@ -47,11 +48,11 @@ export default function DiffCanvases({ model, losses }: DiffCanvasesProps) {
         <canvas
           width="100"
           height="100"
-          className="w-full"
+          className="w-full rounded-lg border border-line"
           ref={realCanvasRef}
           aria-labelledby={realId}
         />
-        <figcaption className="text-center" id={realId}>
+        <figcaption className="mt-2 text-center text-sm text-fg-subtle" id={realId}>
           Real
         </figcaption>
       </figure>
@@ -59,11 +60,11 @@ export default function DiffCanvases({ model, losses }: DiffCanvasesProps) {
         <canvas
           width="100"
           height="100"
-          className="w-full"
+          className="w-full rounded-lg border border-line"
           ref={predCanvasRef}
           aria-labelledby={predId}
         />
-        <figcaption className="text-center" id={predId}>
+        <figcaption className="mt-2 text-center text-sm text-fg-subtle" id={predId}>
           Predicted
         </figcaption>
       </figure>
@@ -71,11 +72,11 @@ export default function DiffCanvases({ model, losses }: DiffCanvasesProps) {
         <canvas
           width="100"
           height="100"
-          className="w-full"
+          className="w-full rounded-lg border border-line"
           ref={lossCanvasRef}
           aria-labelledby={lossId}
         />
-        <figcaption className="text-center" id={lossId}>
+        <figcaption className="mt-2 text-center text-sm text-fg-subtle" id={lossId}>
           Difference
         </figcaption>
       </figure>
