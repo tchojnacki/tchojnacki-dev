@@ -98,7 +98,7 @@ function PropertyNode({ name, value }: PropertyNodeProps) {
 
   const caretFrag = (() => {
     if (!isExpandable) {
-      return <span className="mr-1 inline-block h-3 w-3"></span>
+      return <span className="mr-1 inline-block size-3"></span>
     }
 
     const Caret = open ? IconCaretDownFilled : IconCaretRightFilled
@@ -143,7 +143,7 @@ interface ObjectTreeProps {
 export default function ObjectTree({ name, value }: ObjectTreeProps) {
   return (
     <figure
-      className="my-6 overflow-x-auto rounded-lg border border-line bg-subtle p-3 font-mono text-sm leading-6 whitespace-nowrap text-fg"
+      className="my-6 overflow-x-auto rounded-lg border border-line bg-subtle p-3 font-mono text-sm/6 whitespace-nowrap text-fg"
       aria-label="An object tree."
     >
       <ul>

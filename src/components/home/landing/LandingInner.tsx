@@ -30,7 +30,7 @@ export default function LandingInner({ sphere, hiring, openToWork = false }: Lan
         <h1 className="mt-2 text-4xl font-semibold tracking-[-0.035em] text-fg sm:text-6xl">
           Tomasz Chojnacki
         </h1>
-        <p className="mt-5 max-w-md text-xl leading-relaxed text-fg-muted">
+        <p className="mt-5 max-w-md text-xl/relaxed text-fg-muted">
           I am a full-stack software engineer.
         </p>
         <div className="mt-10 flex flex-wrap items-center gap-x-1 gap-y-3">
@@ -66,7 +66,7 @@ export default function LandingInner({ sphere, hiring, openToWork = false }: Lan
           </div>
         </div>
       </div>
-      <div className="grid h-[min(20rem,80vw)] w-full items-center justify-items-center text-accent-text sm:justify-items-start lg:h-[26rem] lg:justify-items-center">
+      <div className="grid h-[min(20rem,80vw)] w-full items-center justify-items-center text-accent-text sm:justify-items-start lg:h-104 lg:justify-items-center">
         {sphere}
       </div>
     </section>

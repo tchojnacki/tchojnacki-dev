@@ -3,6 +3,7 @@
 import eslint from "@eslint/js"
 import vitest from "@vitest/eslint-plugin"
 import astro from "eslint-plugin-astro"
+import betterTailwindcss from "eslint-plugin-better-tailwindcss"
 import reactHooks from "eslint-plugin-react-hooks"
 import storybook from "eslint-plugin-storybook"
 import unicorn from "eslint-plugin-unicorn"
@@ -25,10 +26,26 @@ export default defineConfig([
   astro.configs["jsx-a11y-recommended"],
   // @ts-expect-error -- eslint-plugin-storybook types break under exactOptionalPropertyTypes
   storybook.configs["flat/recommended"],
+  betterTailwindcss.configs.correctness,
+  {
+    settings: {
+      "better-tailwindcss": { entryPoint: "src/global.css" },
+    },
+    rules: {
+      "better-tailwindcss/no-duplicate-classes": "error",
+      "better-tailwindcss/no-deprecated-classes": "warn",
+      "better-tailwindcss/enforce-canonical-classes": "warn",
+      "better-tailwindcss/no-unknown-classes": [
+        "error",
+        { ignore: ["^shot$", "^dark$", "^post-content$"] },
+      ],
+    },
+  },
   {
     files: ["**/*.test.ts"],
     extends: [vitest.configs.recommended],
     settings: { vitest: { typecheck: true } },
+    rules: { "better-tailwindcss/no-unknown-classes": "off" },
   },
   {
     files: ["**/*.astro"],

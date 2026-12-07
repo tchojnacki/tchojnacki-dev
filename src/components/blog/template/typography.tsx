@@ -39,7 +39,7 @@ function P({ children }: ComponentProps<"p">) {
 }
 
 function Strong({ children }: ComponentProps<"strong">) {
-  return <strong className="font-semibold text-fg [a_&]:text-inherit">{children}</strong>
+  return <strong className="font-semibold text-fg in-[a]:text-inherit">{children}</strong>
 }
 
 function Code({ children }: ComponentProps<"code">) {

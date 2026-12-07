@@ -41,7 +41,7 @@ const hasProjects = projects.some(inProject)
     <PageHeader title={skill.name} lead={skill.description}>
       <span slot="titleContent" class="flex items-center gap-4">
         <SkillIcon {skill} className="size-8 shrink-0 sm:size-10" decoration />
-        <span class="min-w-0 [overflow-wrap:anywhere]">{skill.name}</span>
+        <span class="min-w-0 wrap-anywhere">{skill.name}</span>
       </span>
     </PageHeader>
     {hasPosts && (
