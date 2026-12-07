@@ -117,25 +117,6 @@
 }
 
 @layer base {
-  html {
-    background-color: var(--canvas);
-    color: var(--fg);
-    color-scheme: light;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    scroll-padding-top: calc(3.5rem + 1px);
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    html {
-      scroll-behavior: smooth;
-    }
-  }
-
-  html.dark {
-    color-scheme: dark;
-  }
-
   button:not(:disabled),
   [role="button"]:not(:disabled) {
     cursor: pointer;
@@ -158,31 +139,7 @@
     }
   }
 
-  body:has(dialog[open]) {
-    overflow: hidden;
-  }
-
   ::selection {
     background-color: color-mix(in oklab, var(--accent) 30%, transparent);
-  }
-}
-
-/* project card: while the card is hovered, scroll the full-page capture until its bottom meets the frame's */
-.shot img {
-  object-position: 50% 0%;
-  transition: object-position 0.6s ease-out;
-}
-
-.shot:hover img,
-.shot:focus-within img {
-  object-position: 50% 100%;
-  transition-duration: var(--shot-duration, 4s);
-  transition-timing-function: ease-in-out;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .shot:hover img,
-  .shot:focus-within img {
-    object-position: 50% 0%;
   }
 }

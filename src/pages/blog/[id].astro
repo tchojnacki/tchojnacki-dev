@@ -45,7 +45,10 @@ const tags = sortBy(
         {tags}
       />
       <div class="border-t border-line">
-        <section class="post-content pt-12" itemprop="articleBody text">
+        <section
+          class="mx-auto box-content max-w-176 px-6 pt-12 *:first:mt-0 [&>.expressive-code]:my-6 [&>astro-island]:block"
+          itemprop="articleBody text"
+        >
           <Content components={{ ...typography }} />
           <HiringBanner openToWork={openToWork} statement={statement} />
         </section>
@@ -54,31 +57,3 @@ const tags = sortBy(
     </article>
   </main>
 </Layout>
-
-<style>
-  .post-content {
-    box-sizing: content-box;
-    max-width: 44rem;
-    margin-inline: auto;
-    padding-inline: 1.5rem;
-  }
-
-  .post-content > :global(:first-child) {
-    margin-top: 0;
-  }
-
-  .post-content > :global(astro-island) {
-    display: block;
-  }
-
-  .post-content > :global(.post-full-bleed) {
-    position: relative;
-    left: 50%;
-    width: min(72rem, 100vw - 3rem);
-    transform: translateX(-50%);
-  }
-
-  .post-content > :global(.expressive-code) {
-    margin-block: 1.5rem;
-  }
-</style>

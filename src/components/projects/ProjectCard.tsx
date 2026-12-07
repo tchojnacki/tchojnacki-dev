@@ -51,7 +51,7 @@ export type ProjectCardData = Omit<Project, "image"> & {
     width: number
     height: number
   }
-  /** how long the `.shot` hover scroll takes, in milliseconds */
+  /** how long the screenshot hover scroll takes, in milliseconds */
   shotDuration: number
 }
 
@@ -71,7 +71,7 @@ export default function ProjectCard({ project, heading, priority = false }: Proj
       id={project.id}
       style={shotStyle}
       className={cn(
-        "shot overflow-hidden rounded-xl border border-line bg-surface shadow-xs",
+        "group overflow-hidden rounded-xl border border-line bg-surface shadow-xs",
         deprecated && "opacity-60",
       )}
     >
@@ -87,7 +87,7 @@ export default function ProjectCard({ project, heading, priority = false }: Proj
             loading={priority ? "eager" : "lazy"}
             fetchPriority={priority ? "high" : "auto"}
             decoding="async"
-            className="absolute inset-0 size-full object-cover"
+            className="absolute inset-0 size-full object-cover object-top transition-[object-position] duration-600 ease-out group-focus-within:duration-(--shot-duration) group-focus-within:ease-in-out group-hover:duration-(--shot-duration) group-hover:ease-in-out motion-safe:group-focus-within:object-bottom motion-safe:group-hover:object-bottom"
           />
         </div>
         <article itemScope itemType="https://schema.org/CreativeWork" className="flex flex-col p-6">
