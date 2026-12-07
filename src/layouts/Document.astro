@@ -39,7 +39,10 @@ Astro.csp?.insertScriptHash(`sha256-${createHash("sha256").update(themeScript).d
 ---
 
 <!doctype html>
-<html lang="en" class="dark">
+<html
+  lang="en"
+  class="dark scroll-pt-14.25 bg-canvas text-fg antialiased scheme-light motion-safe:scroll-smooth dark:scheme-dark"
+>
   <head>
     <meta charset="utf-8" />
     <SEO
@@ -76,7 +79,7 @@ Astro.csp?.insertScriptHash(`sha256-${createHash("sha256").update(themeScript).d
     <Font cssVariable="--font-inter" preload={[{ style: "normal", subset: "latin" }]} />
     <script is:inline set:html={themeScript} />
   </head>
-  <body class="flex min-h-dvh flex-col bg-canvas font-sans text-fg">
+  <body class="flex min-h-dvh flex-col bg-canvas font-sans text-fg has-[dialog[open]]:overflow-hidden">
     <slot />
     <Analytics />
     <SpeedInsights />

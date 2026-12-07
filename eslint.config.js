@@ -35,10 +35,7 @@ export default defineConfig([
       "better-tailwindcss/no-duplicate-classes": "error",
       "better-tailwindcss/no-deprecated-classes": "warn",
       "better-tailwindcss/enforce-canonical-classes": "warn",
-      "better-tailwindcss/no-unknown-classes": [
-        "error",
-        { ignore: ["^shot$", "^dark$", "^post-content$"] },
-      ],
+      "better-tailwindcss/no-unknown-classes": ["error", { ignore: ["^dark$"] }],
     },
   },
   {
