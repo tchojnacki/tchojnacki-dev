@@ -60,6 +60,7 @@
     "mdast-util-to-string": "^4.0.0",
     "oxc-transform-react": "^0.156.0",
     "oxfmt": "^0.78.0",
+    "sharp": "^0.35.6",
     "storybook": "^10.6.9",
     "tailwindcss": "^4.3.5",
     "typescript": "~6.0.3",

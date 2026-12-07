@@ -2,6 +2,7 @@
 import { getImage } from "astro:assets"
 
 import { getProjects, type Project } from "~/content"
+import { getBlurPlaceholder } from "~/lib/placeholder"
 
 import type { ProjectCardData } from "./ProjectCard"
 import ProjectListInner from "./ProjectListInner"
@@ -30,6 +31,7 @@ const projects: ProjectCardData[] = await Promise.all(
           sizes: img.attributes["sizes"] as string | undefined,
           width,
           height,
+          placeholder: await getBlurPlaceholder(image),
         },
         shotDuration: hidden * 80,
       }
