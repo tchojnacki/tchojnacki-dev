@@ -50,6 +50,7 @@ export type ProjectCardData = Omit<Project, "image"> & {
     sizes?: string | undefined
     width: number
     height: number
+    placeholder?: string | undefined
   }
   /** how long the screenshot hover scroll takes, in milliseconds */
   shotDuration: number
@@ -76,7 +77,14 @@ export default function ProjectCard({ project, heading, priority = false }: Proj
       )}
     >
       <div className="grid md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-        <div className="relative overflow-hidden border-b border-line bg-subtle before:block before:aspect-4/3 before:content-[''] md:border-r md:border-b-0">
+        <div
+          style={
+            project.img.placeholder === undefined
+              ? undefined
+              : { backgroundImage: `url(${project.img.placeholder})` }
+          }
+          className="relative overflow-hidden border-b border-line bg-subtle bg-cover bg-top before:block before:aspect-4/3 before:content-[''] md:border-r md:border-b-0"
+        >
           <img
             src={project.img.src}
             srcSet={project.img.srcSet}
