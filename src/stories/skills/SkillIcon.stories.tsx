@@ -8,7 +8,7 @@ const meta = {
   title: "Skills/SkillIcon",
   decorators: [
     Story => (
-      <div className="h-16 w-16">
+      <div className="size-16">
         <Story />
       </div>
     ),

@@ -113,7 +113,7 @@ export default function ProjectCard({ project, heading, priority = false }: Proj
               </ul>
             )}
           </div>
-          <p itemProp="abstract description" className="mt-2 text-sm leading-6 text-fg-muted">
+          <p itemProp="abstract description" className="mt-2 text-sm/6 text-fg-muted">
             {project.description}
           </p>
           <dl className="mt-5 grid grid-cols-1 gap-x-3 gap-y-2.5 sm:grid-cols-[fit-content(8rem)_minmax(0,1fr)]">
