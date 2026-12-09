@@ -2,7 +2,7 @@
 
 import { unified } from "@astrojs/markdown-remark"
 import mdx from "@astrojs/mdx"
-import react from "@astrojs/react"
+import preact from "@astrojs/preact"
 import sitemap from "@astrojs/sitemap"
 import tailwindcss from "@tailwindcss/vite"
 import compress from "astro-compress"
@@ -16,7 +16,7 @@ export default defineConfig({
   site: "https://tchojnacki.dev",
   trailingSlash: "never",
   integrations: [
-    react({ compiler: true }),
+    preact({ compat: true }),
     expressiveCode(),
     mdx(),
     sitemap(),

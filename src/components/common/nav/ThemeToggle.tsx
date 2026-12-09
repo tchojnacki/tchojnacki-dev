@@ -1,13 +1,18 @@
 import { IconMoon, IconSun } from "@tabler/icons-react"
 
+import { useIsHydrated } from "~/hooks/useIsHydrated"
 import { iconButtonClass } from "~/lib/button"
+import { toggleTheme } from "~/lib/theme"
 
-export default function ThemeToggleInner() {
+export default function ThemeToggle() {
+  const isHydrated = useIsHydrated()
+
   return (
     <button
       type="button"
-      data-theme-toggle=""
+      disabled={!isHydrated}
       title="Toggle theme"
+      onClick={toggleTheme}
       className={iconButtonClass({ size: "sm", tone: "muted" })}
     >
       <IconSun size={18} stroke={1.75} aria-hidden="true" className="hidden dark:block" />

@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
-import HiringDialogInner from "~/components/home/landing/HiringDialogInner"
+import HiringDialog from "~/components/home/landing/HiringDialog"
 
 const meta = {
-  component: HiringDialogInner,
+  component: HiringDialog,
   title: "Home/HiringDialog",
   args: { open: true },
-} satisfies Meta<typeof HiringDialogInner>
+} satisfies Meta<typeof HiringDialog>
 
 export default meta
 

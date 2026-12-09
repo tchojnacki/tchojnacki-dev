@@ -56,6 +56,24 @@ export default defineConfig([
       "@typescript-eslint/switch-exhaustiveness-check": "error",
       "@typescript-eslint/restrict-template-expressions": ["error", { allowNumber: true }],
       "@typescript-eslint/no-non-null-assertion": "off",
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: [{ name: "preact", message: 'Import from "react" (aliased to preact/compat).' }],
+          patterns: [
+            {
+              group: [
+                "preact/*",
+                "@preact/*",
+                "@nanostores/preact",
+                "@tabler/icons-preact",
+                "@storybook/preact-vite",
+              ],
+              message: "Import the React counterpart (aliased to Preact).",
+            },
+          ],
+        },
+      ],
     },
   },
 ])

@@ -26,5 +26,6 @@ export default defineEcConfig({
       backgroundOpacity: "25%",
     },
   },
+  themeCssSelector: theme => (theme.type === "dark" ? ".dark" : ":root:not(.dark)"),
   useDarkModeMediaQuery: false,
 })

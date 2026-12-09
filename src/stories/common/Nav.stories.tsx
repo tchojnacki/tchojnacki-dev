@@ -22,8 +22,5 @@ export const Nav: Story = {}
 
 export const MobileMenuOpen: Story = {
   globals: { viewport: { value: "mobile1" } },
-  play: ({ canvasElement }) => {
-    canvasElement.querySelector("[data-menu-toggle]")?.setAttribute("aria-expanded", "true")
-    canvasElement.querySelector("#mobile-menu")?.removeAttribute("hidden")
-  },
+  args: { defaultOpen: true },
 }

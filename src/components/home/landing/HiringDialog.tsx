@@ -1,32 +1,43 @@
 import { IconBrandLinkedin, IconBriefcase, IconFileCv, IconMail, IconX } from "@tabler/icons-react"
+import { useRef } from "react"
 
 import Anchor from "~/components/common/Anchor"
 import { email, linkedin, resume } from "~/consts/socials"
+import { useIsHydrated } from "~/hooks/useIsHydrated"
 import { buttonClass, iconButtonClass } from "~/lib/button"
 
 const emailHref = `${email.href}?subject=${encodeURIComponent("Quick chat?")}`
 const outline = buttonClass({ variant: "outline" })
 
-interface HiringDialogInnerProps {
+interface HiringDialogProps {
   /** render the dialog open (Storybook) */
   open?: boolean
 }
 
-export default function HiringDialogInner({ open = false }: HiringDialogInnerProps) {
+export default function HiringDialog({ open = false }: HiringDialogProps) {
+  const dialogRef = useRef<HTMLDialogElement>(null)
+  const isHydrated = useIsHydrated()
+
   return (
     <>
       <button
         type="button"
-        data-hiring-open=""
+        disabled={!isHydrated}
         className={buttonClass({ variant: "primary", size: "lg", className: "mr-1" })}
+        onClick={() => {
+          dialogRef.current?.showModal()
+        }}
       >
         <IconBriefcase size={18} stroke={1.75} aria-hidden="true" />
         Hire Me
       </button>
       <dialog
-        id="hiring-dialog"
+        ref={dialogRef}
         aria-labelledby="hiring-title"
         open={open}
+        onClick={event => {
+          if (event.target === event.currentTarget) event.currentTarget.close()
+        }}
         className="m-auto w-[calc(100%-2rem)] max-w-136 rounded-xl border border-line bg-surface p-0 text-fg shadow-lg backdrop:bg-overlay"
       >
         <div className="flex items-center justify-between border-b border-line px-6 py-4">

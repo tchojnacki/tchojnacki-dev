@@ -2,7 +2,11 @@ import type { ComponentProps } from "react"
 
 import Link from "~/components/common/Link"
 
-function H1({ children, id }: ComponentProps<"h1">) {
+type HeadingProps<T extends "h1" | "h2" | "h3" | "h4"> = Omit<ComponentProps<T>, "id"> & {
+  id?: string
+}
+
+function H1({ children, id }: HeadingProps<"h1">) {
   return (
     <h2 id={id} className="mt-12 mb-4 text-2xl font-semibold tracking-tight text-fg">
       <a href={`#${id}`}>{children}</a>
@@ -10,7 +14,7 @@ function H1({ children, id }: ComponentProps<"h1">) {
   )
 }
 
-function H2({ children, id }: ComponentProps<"h2">) {
+function H2({ children, id }: HeadingProps<"h2">) {
   return (
     <h3 id={id} className="mt-10 mb-3 text-xl font-semibold tracking-tight text-fg">
       <a href={`#${id}`}>{children}</a>
@@ -18,7 +22,7 @@ function H2({ children, id }: ComponentProps<"h2">) {
   )
 }
 
-function H3({ children, id }: ComponentProps<"h3">) {
+function H3({ children, id }: HeadingProps<"h3">) {
   return (
     <h4 id={id} className="mt-8 mb-2 text-lg font-semibold tracking-tight text-fg">
       <a href={`#${id}`}>{children}</a>
@@ -26,7 +30,7 @@ function H3({ children, id }: ComponentProps<"h3">) {
   )
 }
 
-function H4({ children, id }: ComponentProps<"h4">) {
+function H4({ children, id }: HeadingProps<"h4">) {
   return (
     <h5 id={id} className="mt-6 mb-2 font-semibold text-fg">
       <a href={`#${id}`}>{children}</a>

@@ -4,8 +4,9 @@ type ButtonVariant = "primary" | "outline"
 type ButtonSize = "md" | "lg"
 
 const variantClasses: Record<ButtonVariant, string> = {
-  primary: "bg-accent text-on-accent shadow-xs hover:bg-accent-hover",
-  outline: "border border-line text-fg hover:border-line-strong hover:bg-subtle",
+  primary: "bg-accent text-on-accent shadow-xs not-disabled:hover:bg-accent-hover",
+  outline:
+    "border border-line text-fg not-disabled:hover:border-line-strong not-disabled:hover:bg-subtle",
 }
 
 const sizeClasses: Record<ButtonSize, Record<ButtonVariant, string>> = {
@@ -29,8 +30,8 @@ const iconSizeClasses: Record<IconButtonSize, string> = {
 }
 
 const iconToneClasses: Record<IconButtonTone, string> = {
-  muted: "text-fg-muted hover:text-fg",
-  fg: "text-fg hover:text-accent-text",
+  muted: "text-fg-muted not-disabled:hover:text-fg",
+  fg: "text-fg not-disabled:hover:text-accent-text",
 }
 
 interface IconButtonClassOptions {
@@ -41,7 +42,7 @@ interface IconButtonClassOptions {
 
 export function iconButtonClass({ size, tone, className }: IconButtonClassOptions) {
   return clsx(
-    "grid place-items-center rounded-lg hover:bg-subtle",
+    "grid place-items-center rounded-lg disabled:cursor-wait not-disabled:hover:bg-subtle",
     iconSizeClasses[size],
     iconToneClasses[tone],
     className,
@@ -50,7 +51,7 @@ export function iconButtonClass({ size, tone, className }: IconButtonClassOption
 
 export function buttonClass({ variant, size = "md", className }: ButtonClassOptions) {
   return clsx(
-    "inline-flex items-center gap-2 rounded-lg text-sm font-medium",
+    "inline-flex items-center gap-2 rounded-lg text-sm font-medium disabled:cursor-wait",
     sizeClasses[size][variant],
     variantClasses[variant],
     className,

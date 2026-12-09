@@ -1,6 +1,5 @@
 import { clamp } from "es-toolkit"
-import { useEffect, useRef, useState, useSyncExternalStore } from "react"
-import type { PointerEvent } from "react"
+import { useEffect, useRef, useState } from "react"
 
 import {
   DAMPING_FACTOR,
@@ -19,13 +18,10 @@ import {
 } from "~/lib/techSphere"
 
 import { useAnimationFrame } from "./useAnimationFrame"
+import { useIsHydrated } from "./useIsHydrated"
 import { useParentSize } from "./useParentSize"
 
 const FONT_SCALE = 0.05
-
-function subscribeToPixelRatio() {
-  return () => {}
-}
 
 type UseTechSphereParams = {
   skillNames: string[]
@@ -35,11 +31,7 @@ type UseTechSphereParams = {
 export function useTechSphere({ skillNames, prefersReducedMotion = false }: UseTechSphereParams) {
   const { width, height, childRef: canvasRef } = useParentSize<HTMLCanvasElement>()
   const canvasSize = clamp(Math.min(width, height) - 50, 200, 450)
-  const pixelRatio = useSyncExternalStore(
-    subscribeToPixelRatio,
-    () => globalThis.devicePixelRatio,
-    () => 1,
-  )
+  const pixelRatio = useIsHydrated() ? globalThis.devicePixelRatio : 1
   const projection = { canvasSize, cameraZ: 2 * canvasSize }
   const sphereRadius = canvasSize * 0.35
   const pointsRef = useRef(initialPositionsOf(skillNames))
@@ -163,12 +155,12 @@ export function useTechSphere({ skillNames, prefersReducedMotion = false }: UseT
     movementStateRef.current = "DAMPING"
   }
 
-  function handlePointerMove(event: PointerEvent) {
+  function handlePointerMove(event: PointerEvent | { nativeEvent: PointerEvent }) {
     const now = Date.now()
     const deltaTime = now - lastMoveTimestampRef.current
     lastMoveTimestampRef.current = now
 
-    const { offsetX, offsetY } = event.nativeEvent
+    const { offsetX, offsetY } = "nativeEvent" in event ? event.nativeEvent : event
 
     dragPixelsPerMsRef.current = {
       x: (offsetX - hoverPosRef.current.x) / deltaTime,
