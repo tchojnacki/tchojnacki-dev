@@ -2,7 +2,6 @@
 import { routes } from "~/consts/routes"
 
 import NavInner from "./NavInner"
-import ThemeToggle from "./ThemeToggle.astro"
 
 const { pathname } = Astro.url
 const links = [routes.about, routes.projects, routes.blog].map(link => ({
@@ -14,40 +13,4 @@ const links = [routes.about, routes.projects, routes.blog].map(link => ({
 }))
 ---
 
-<NavInner {links}>
-  <ThemeToggle slot="themeToggle" />
-</NavInner>
-
-<script>
-  const button = document.querySelector("[data-menu-toggle]")
-  const menu = document.querySelector("#mobile-menu")
-
-  if (button instanceof HTMLButtonElement && menu instanceof HTMLElement) {
-    const setOpen = (open: boolean) => {
-      button.setAttribute("aria-expanded", String(open))
-      menu.hidden = !open
-    }
-
-    button.addEventListener("click", () => {
-      setOpen(menu.hidden !== false)
-    })
-
-    menu.addEventListener("click", event => {
-      if (event.target instanceof Element && event.target.closest("a") !== null) setOpen(false)
-    })
-
-    const nav = button.closest("nav")
-    nav?.addEventListener("focusout", event => {
-      // only when focus moves to another element, so clicks on non-focusable spots or window blur keep it open
-      const next = event.relatedTarget
-      if (menu.hidden || !(next instanceof Node) || nav.contains(next)) return
-      setOpen(false)
-    })
-
-    document.addEventListener("keydown", event => {
-      if (event.key !== "Escape" || menu.hidden) return
-      setOpen(false)
-      button.focus()
-    })
-  }
-</script>
+<NavInner client:idle {links} />

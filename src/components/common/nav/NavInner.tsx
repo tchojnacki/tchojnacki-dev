@@ -1,20 +1,49 @@
 import { IconMenu2, IconX } from "@tabler/icons-react"
-import type { ReactNode } from "react"
+import { clsx } from "clsx"
+import { useEffect, useRef, useState } from "react"
 
+import { useIsHydrated } from "~/hooks/useIsHydrated"
 import { iconButtonClass } from "~/lib/button"
-import { cn } from "~/lib/cn"
 
-import ThemeToggleInner from "./ThemeToggleInner"
+import ThemeToggle from "./ThemeToggle"
 
 interface NavInnerProps {
   links: { href: string; label: string; current: boolean }[]
-  themeToggle?: ReactNode
+  defaultOpen?: boolean
 }
 
-export default function NavInner({ links, themeToggle = <ThemeToggleInner /> }: NavInnerProps) {
+export default function NavInner({ links, defaultOpen = false }: NavInnerProps) {
+  const [open, setOpen] = useState(defaultOpen)
+  const buttonRef = useRef<HTMLButtonElement>(null)
+  const isHydrated = useIsHydrated()
+
+  useEffect(() => {
+    if (!open) return
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key !== "Escape") return
+      setOpen(false)
+      buttonRef.current?.focus()
+    }
+
+    document.addEventListener("keydown", handleKeyDown)
+
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown)
+    }
+  }, [open])
+
   return (
     <header className="sticky top-0 z-10 border-b border-line bg-canvas/70 backdrop-blur-lg backdrop-saturate-150">
-      <nav aria-label="Main">
+      <nav
+        aria-label="Main"
+        onBlur={event => {
+          // only when focus moves to another element, so clicks on non-focusable spots or window blur keep it open
+          const next = event.relatedTarget
+          if (!(next instanceof Node) || event.currentTarget.contains(next)) return
+          setOpen(false)
+        }}
+      >
         <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between px-6">
           <a
             href="/"
@@ -29,7 +58,7 @@ export default function NavInner({ links, themeToggle = <ThemeToggleInner /> }: 
                   <a
                     href={href}
                     aria-current={current ? "page" : undefined}
-                    className={cn(
+                    className={clsx(
                       "inline-flex h-14 items-center px-3",
                       current ? "font-medium text-fg" : "text-fg-muted hover:text-fg",
                     )}
@@ -39,12 +68,13 @@ export default function NavInner({ links, themeToggle = <ThemeToggleInner /> }: 
                 </li>
               ))}
             </ul>
-            {themeToggle}
+            <ThemeToggle />
             <button
               type="button"
-              data-menu-toggle=""
+              ref={buttonRef}
+              disabled={!isHydrated}
               aria-controls="mobile-menu"
-              aria-expanded="false"
+              aria-expanded={open}
               aria-label="Menu"
               title="Menu"
               className={iconButtonClass({
@@ -52,6 +82,9 @@ export default function NavInner({ links, themeToggle = <ThemeToggleInner /> }: 
                 tone: "muted",
                 className: "group sm:hidden",
               })}
+              onClick={() => {
+                setOpen(!open)
+              }}
             >
               <IconMenu2
                 size={18}
@@ -68,14 +101,17 @@ export default function NavInner({ links, themeToggle = <ThemeToggleInner /> }: 
             </button>
           </div>
         </div>
-        <div id="mobile-menu" hidden className="border-t border-line sm:hidden">
+        <div id="mobile-menu" hidden={!open} className="border-t border-line sm:hidden">
           <ul className="mx-auto w-full max-w-6xl px-6 py-2">
             {links.map(({ href, label, current }) => (
               <li key={href}>
                 <a
                   href={href}
                   aria-current={current ? "page" : undefined}
-                  className={cn(
+                  onClick={() => {
+                    setOpen(false)
+                  }}
+                  className={clsx(
                     "flex h-12 items-center text-base",
                     current ? "font-medium text-fg" : "text-fg-muted hover:text-fg",
                   )}

@@ -1,13 +1,17 @@
-import { useSyncExternalStore } from "react"
-
-function subscribe() {
-  return () => {}
-}
+import { useEffect, useState } from "react"
 
 export function useIsHydrated() {
-  return useSyncExternalStore(
-    subscribe,
-    () => true,
-    () => false,
-  )
+  const [isHydrated, setIsHydrated] = useState(false)
+
+  useEffect(() => {
+    const id = requestAnimationFrame(() => {
+      setIsHydrated(true)
+    })
+
+    return () => {
+      cancelAnimationFrame(id)
+    }
+  }, [])
+
+  return isHydrated
 }

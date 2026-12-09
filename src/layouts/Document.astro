@@ -6,6 +6,7 @@ import { Font } from "astro:assets"
 import { createHash } from "node:crypto"
 
 import { canonize } from "~/lib/format"
+import { themeScript } from "~/lib/theme"
 
 import "~/global.css"
 
@@ -23,18 +24,6 @@ const title = name === undefined ? DEFAULT_TITLE : `${name} - ${DEFAULT_TITLE}`
 const image = new URL("/static/open-graph.png", Astro.site).href
 const canonical = canonize(Astro.url.href)
 
-const themeScript = `
-  function applyTheme(theme) {
-    const dark = theme === "dark"
-    document.documentElement.classList.toggle("dark", dark)
-    document.documentElement.dataset["theme"] = "github-" + theme
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#0c0f11" : "#ffffff")
-    for (const icon of document.querySelectorAll('link[rel="icon"]')) {
-      icon.href = icon.href.replace(/favicon(-light)?/, dark ? "favicon" : "favicon-light")
-    }
-  }
-  applyTheme(localStorage.getItem("theme") === "light" ? "light" : "dark")
-`
 Astro.csp?.insertScriptHash(`sha256-${createHash("sha256").update(themeScript).digest("base64")}`)
 ---
 

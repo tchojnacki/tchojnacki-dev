@@ -7,7 +7,6 @@ import {
   IconNotebook,
   IconSchool,
 } from "@tabler/icons-react"
-import type { CSSProperties } from "react"
 
 import ActionLinks from "~/components/common/ActionLinks"
 import SkillIcon from "~/components/skills/SkillIcon"
@@ -65,12 +64,11 @@ interface ProjectCardProps {
 export default function ProjectCard({ project, heading, priority = false }: ProjectCardProps) {
   const H = `h${heading}` as "h1" | "h2" | "h3" | "h4" | "h5" | "h6"
   const deprecated = project.tags.includes("deprecated")
-  const shotStyle = { "--shot-duration": `${project.shotDuration}ms` } as CSSProperties
 
   return (
     <li
       id={project.id}
-      style={shotStyle}
+      style={{ "--shot-duration": `${project.shotDuration}ms` }}
       className={cn(
         "group overflow-hidden rounded-xl border border-line bg-surface shadow-xs",
         deprecated && "opacity-60",

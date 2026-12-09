@@ -2,7 +2,10 @@ import type { ComponentProps } from "react"
 
 import { linkAttrs, newTabHint } from "~/lib/links"
 
-type AnchorProps = ComponentProps<"a"> & { href: string }
+type AnchorProps = Omit<ComponentProps<"a">, "href" | "aria-label"> & {
+  href: string
+  "aria-label"?: string
+}
 
 export default function Anchor({ href, children, "aria-label": ariaLabel, ...props }: AnchorProps) {
   const hint = newTabHint({ href })

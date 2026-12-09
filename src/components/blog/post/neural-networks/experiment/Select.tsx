@@ -32,7 +32,7 @@ export default function Select<T>({
       autoComplete="off"
       value={serialize(current)}
       onChange={e => {
-        const value = deserialize(e.target.value)
+        const value = deserialize(e.currentTarget.value)
         onChange?.(value)
         setCurrent(value)
       }}

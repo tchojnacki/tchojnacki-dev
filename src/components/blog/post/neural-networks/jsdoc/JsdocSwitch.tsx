@@ -20,7 +20,7 @@ export default function JsdocSwitch() {
         checked={$isJsdocShown}
         autoComplete="off"
         onChange={e => {
-          isJsdocShown.set(e.target.checked)
+          isJsdocShown.set(e.currentTarget.checked)
         }}
       />
       Enable JSDoc type annotations in code snippets.

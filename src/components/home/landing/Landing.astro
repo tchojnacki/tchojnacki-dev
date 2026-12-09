@@ -3,7 +3,7 @@ import { techSphereSkills } from "~/consts/featured"
 import { openToWork } from "~/consts/hiring"
 import { getSkillById } from "~/content"
 
-import HiringDialog from "./HiringDialog.astro"
+import HiringDialog from "./HiringDialog"
 import LandingInner from "./LandingInner"
 import TechSphere from "./TechSphere"
 
@@ -18,7 +18,7 @@ const skillNames = await Promise.all(
   </Fragment>
   {openToWork && (
     <Fragment slot="hiring">
-      <HiringDialog />
+      <HiringDialog client:idle />
     </Fragment>
   )}
 </LandingInner>
