@@ -32,7 +32,6 @@ export const projectImportanceOrder = [
   "tchojnacki-dev",
   "senso",
   "attorney-site",
-  "tcp",
   "jak-przyjade",
   "artificial-intelligence",
   "esolangs",

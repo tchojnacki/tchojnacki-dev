@@ -3,6 +3,7 @@ import { getCollection, getEntry, type CollectionEntry } from "astro:content"
 import { keyBy, sortBy, uniq } from "es-toolkit"
 import * as ICONS from "simple-icons"
 
+import { coworkers, type Coworker } from "~/consts/coworkers"
 import { featuredPosts, featuredProjects, projectImportanceOrder } from "~/consts/featured"
 
 export type Skill = {
@@ -26,6 +27,20 @@ export type Project = {
 }
 
 export type Post = CollectionEntry<"posts">
+
+export type WorkLink = CollectionEntry<"works">["data"]["links"][number]
+export type Work = Omit<CollectionEntry<"works">["data"], "authors" | "skills"> & {
+  id: string
+  authors: Coworker[]
+  skills: Skill[]
+  entry: CollectionEntry<"works">
+}
+
+export type Education = Omit<CollectionEntry<"education">["data"], "skills"> & {
+  id: string
+  skills: Skill[]
+  entry: CollectionEntry<"education">
+}
 
 function assertKnownIds(kind: string, ids: string[], known: string[]): void {
   const unknown = ids.find(id => !known.includes(id))
@@ -85,6 +100,37 @@ export async function getPosts(): Promise<Post[]> {
     posts.map(p => p.id),
   )
   return sortBy(posts, [p => -p.data.date.getTime()])
+}
+
+function getCoworkerById(id: string): Coworker {
+  const coworker = coworkers[id]
+  if (!coworker) throw new Error(`Coworker with id "${id}" not found`)
+  return coworker
+}
+
+export async function getWorks(): Promise<Work[]> {
+  const works = await Promise.all(
+    (await getCollection("works")).map(async entry => ({
+      ...entry.data,
+      id: entry.id,
+      authors: entry.data.authors.map(getCoworkerById),
+      skills: await Promise.all(entry.data.skills.map(({ id }) => getSkillById(id))),
+      entry,
+    })),
+  )
+  return sortBy(works, ["date"]).toReversed()
+}
+
+export async function getEducation(): Promise<Education[]> {
+  const education = await Promise.all(
+    (await getCollection("education")).map(async entry => ({
+      ...entry.data,
+      id: entry.id,
+      skills: await Promise.all(entry.data.skills.map(({ id }) => getSkillById(id))),
+      entry,
+    })),
+  )
+  return sortBy(education, ["start"]).toReversed()
 }
 
 export async function getTags(): Promise<string[]> {

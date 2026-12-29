@@ -13,6 +13,11 @@ export const linkedin = {
   href: "https://www.linkedin.com/in/tchojnacki",
 }
 
+export const orcid = {
+  label: "ORCID",
+  href: "https://orcid.org/0009-0005-0566-2462",
+}
+
 export const email = {
   label: "Email",
   href: "mailto:tomaszchojnacki2001@gmail.com",

@@ -4,7 +4,6 @@
   "image": "~/assets/projects/senso.jpg",
   "tags": ["academic", "group"],
   "links": [
-    { "type": "thesis", "href": "/static/senso.pdf", "polish": true },
     {
       "type": "repository",
       "href": "https://github.com/zpi-2023/senso-frontend",
@@ -14,7 +13,8 @@
       "type": "repository",
       "href": "https://github.com/zpi-2023/SensoBackend",
       "part": "Server"
-    }
+    },
+    { "type": "thesis", "href": "/research#senso-thesis" }
   ],
   "parts": [
     {

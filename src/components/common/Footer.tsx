@@ -6,7 +6,7 @@ import Anchor from "./Anchor"
 const groups = [
   {
     heading: "Site",
-    links: [routes.about, routes.projects, routes.blog],
+    links: [routes.about, routes.projects, routes.research, routes.blog],
   },
   {
     heading: "Elsewhere",

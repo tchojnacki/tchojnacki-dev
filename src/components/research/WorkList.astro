@@ -1,0 +1,43 @@
+---
+import { Code } from "astro-expressive-code/components"
+import { render } from "astro:content"
+
+import { getWorks, type Work } from "~/content"
+
+import { cardTypography } from "./cardTypography"
+import CiteDialog from "./CiteDialog"
+import WorkCard from "./WorkCard"
+
+interface Props {
+  heading: number
+  filter?: (work: Work) => boolean
+  class?: string
+}
+
+const { heading, filter, class: className } = Astro.props
+
+const works = await Promise.all(
+  (await getWorks())
+    .filter(w => !filter || filter(w))
+    .map(async ({ entry, bibtex, ...work }) => ({
+      work,
+      bibtex,
+      Content: (await render(entry)).Content,
+    })),
+)
+---
+
+<ul class:list={["flex flex-col gap-6", className]}>
+  {works.map(({ work, bibtex, Content }) => (
+    <WorkCard {work} {heading}>
+      <Content components={cardTypography} />
+      {bibtex !== undefined && (
+        <Fragment slot="cite">
+          <CiteDialog client:idle id={work.id}>
+            <Code code={bibtex} lang="bibtex" />
+          </CiteDialog>
+        </Fragment>
+      )}
+    </WorkCard>
+  ))}
+</ul>

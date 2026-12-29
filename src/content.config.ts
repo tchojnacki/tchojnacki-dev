@@ -2,6 +2,8 @@ import { glob } from "astro/loaders"
 import { z } from "astro/zod"
 import { defineCollection, reference } from "astro:content"
 
+const yearMonth = z.string().regex(/^\d{4}-\d{2}$/)
+
 const projectTag = z.enum(["personal", "academic", "freelance", "bootcamp", "group", "deprecated"])
 
 const projects = defineCollection({
@@ -20,7 +22,6 @@ const projects = defineCollection({
             "documentation",
             "download",
             "thesis",
-            "research",
             "blogpost",
           ]),
           href: z.string(),
@@ -69,4 +70,51 @@ const posts = defineCollection({
   }),
 })
 
-export const collections = { projects, skills, posts }
+const works = defineCollection({
+  loader: glob({ pattern: "**/*.mdx", base: "./src/content/works" }),
+  schema: z.object({
+    type: z.enum(["article", "preprint", "thesis"]),
+    level: z.enum(["master", "bachelor"]).optional(),
+    title: z.string(),
+    authors: z.array(z.string()),
+    keywords: z.array(z.string()),
+    date: yearMonth,
+    bibtex: z.string().optional(),
+    venue: z.object({
+      name: z.string(),
+      href: z.string().optional(),
+      details: z.string().optional(),
+    }),
+    skills: z.array(reference("skills")),
+    links: z.array(
+      z.object({
+        type: z.enum(["article", "preprint", "thesis", "project", "repository", "blogpost"]),
+        href: z.string(),
+        part: z.string().optional(),
+        polish: z.boolean().default(false),
+      }),
+    ),
+  }),
+})
+
+const education = defineCollection({
+  loader: glob({ pattern: "**/*.mdx", base: "./src/content/education" }),
+  schema: z.object({
+    degree: z.string(),
+    abbreviation: z.string(),
+    field: z.string(),
+    href: z.string(),
+    speciality: z.string().optional(),
+    institution: z.object({ name: z.string(), href: z.string() }),
+    faculty: z.object({ name: z.string(), href: z.string() }),
+    start: yearMonth,
+    end: yearMonth.optional(),
+    grade: z.string().optional(),
+    awards: z.array(
+      z.object({ name: z.string(), years: z.string().optional(), href: z.string().optional() }),
+    ),
+    skills: z.array(reference("skills")),
+  }),
+})
+
+export const collections = { projects, skills, posts, works, education }

@@ -1,0 +1,40 @@
+---
+type: "article"
+title: "Test case prioritization: A systematic review using snowballing and TCPFramework with approach combinators"
+authors: ["tomasz-chojnacki", "lech-madeyski"]
+keywords:
+  ["test case prioritization", "regression test prioritization", "continuous integration", "ensemble methods", "code representation"]
+date: "2026-06"
+venue:
+  name: "Information and Software Technology"
+  href: "https://www.sciencedirect.com/journal/information-and-software-technology"
+  details: "vol. 194, 108062"
+skills: ["python", "pandas", "numpy", "matplotlib", "latex"]
+bibtex: |-
+  @article{chojnacki2026tcp,
+    doi       = {10.1016/j.infsof.2026.108062},
+    title     = {Test case prioritization: A systematic review using snowballing and {TCPFramework} with approach combinators},
+    author    = {Chojnacki, Tomasz and Madeyski, Lech},
+    journal   = {Information and Software Technology},
+    volume    = {194},
+    pages     = {108062},
+    year      = {2026},
+    month     = jun,
+    issn      = {0950-5849},
+    publisher = {Elsevier}
+  }
+links:
+  - { type: "article", href: "https://doi.org/10.1016/j.infsof.2026.108062", part: "ScienceDirect" }
+  - { type: "preprint", href: "https://doi.org/10.48550/arXiv.2603.00183", part: "arXiv" }
+  - { type: "blogpost", href: "/blog/a-journey-into-test-case-prioritization" }
+---
+
+**Context:** Test case prioritization (TCP) is a technique widely used by software development organizations to accelerate regression testing.
+
+**Objective:** We aim to systematize existing TCP knowledge and to propose and empirically evaluate a new TCP approach.
+
+**Methods:** We conduct a systematic review (SR) using snowballing on TCP, implement a comprehensive platform for TCP research (TCPFramework), analyze existing evaluation metrics and propose two new ones (*r*APFD<sub>*C*</sub> and ATR), and develop a family of ensemble TCP methods called approach combinators.
+
+**Results:** The SR helped identify 324 studies related to TCP. The techniques proposed in our study were evaluated on the RTPTorrent dataset, consistently outperforming their base approaches across the majority of subject programs, and achieving performance comparable to the current state of the art for heuristical algorithms (in terms of *r*APFD<sub>*C*</sub>, NTR, and ATR), while using a distinct approach.
+
+**Conclusion:** The proposed methods can be used efficiently for TCP, reducing the time spent on regression testing by up to 2.7%. Approach combinators offer significant potential for improvements in future TCP research, due to their composability.

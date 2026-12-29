@@ -4,36 +4,46 @@ import PageHeader from "~/components/common/PageHeader"
 import Section from "~/components/common/Section"
 import SectionHeader from "~/components/common/SectionHeader"
 import ProjectList from "~/components/projects/ProjectList.astro"
+import EducationList from "~/components/research/EducationList.astro"
+import WorkList from "~/components/research/WorkList.astro"
 import SkillCardWrapper from "~/components/skills/SkillCardWrapper.astro"
 import SkillIcon from "~/components/skills/SkillIcon"
 import {
+  getEducation,
   getPosts,
   getProjects,
   getSkillById,
   getSkills,
+  getWorks,
   pathsFrom,
   type Post,
   type Project,
+  type Skill,
 } from "~/content"
 import Layout from "~/layouts/Layout.astro"
 import { calculateRelatedSkills } from "~/lib/relatedSkills"
 
 export const getStaticPaths = pathsFrom(getSkills, ({ id }) => ({ params: { id } }))
 
-const [skill, skills, projects, posts] = await Promise.all([
+const [skill, skills, projects, posts, works, education] = await Promise.all([
   getSkillById(Astro.params.id),
   getSkills(),
   getProjects(),
   getPosts(),
+  getWorks(),
+  getEducation(),
 ])
 const related = calculateRelatedSkills(skills, projects)[skill.id] ?? []
 
 const usesSkill = (post: Post) => post.data.skills.some(s => s.id === skill.id)
 const inProject = (project: Project) =>
   project.parts.some(part => part.skills.some(({ id }) => id === skill.id))
+const hasSkill = ({ skills }: { skills: Skill[] }) => skills.some(({ id }) => id === skill.id)
 
 const hasPosts = posts.some(usesSkill)
 const hasProjects = projects.some(inProject)
+const hasWorks = works.some(hasSkill)
+const hasEducation = education.some(hasSkill)
 ---
 
 <Layout name={`${skill.name} - Skills`} description={skill.description}>
@@ -60,6 +70,18 @@ const hasProjects = projects.some(inProject)
       <Section id="projects">
         <SectionHeader id="projects" title="Projects" />
         <ProjectList heading={3} priority filter={inProject} class="mt-8" />
+      </Section>
+    )}
+    {hasWorks && (
+      <Section id="research">
+        <SectionHeader id="research" title="Research" />
+        <WorkList heading={3} filter={hasSkill} class="mt-8" />
+      </Section>
+    )}
+    {hasEducation && (
+      <Section id="education">
+        <SectionHeader id="education" title="Education" />
+        <EducationList heading={3} filter={hasSkill} class="mt-8" />
       </Section>
     )}
   </main>

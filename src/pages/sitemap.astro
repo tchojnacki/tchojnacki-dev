@@ -5,7 +5,7 @@ import { routes } from "~/consts/routes"
 import { getPosts, getSkills, getTags } from "~/content"
 import Listing from "~/layouts/Listing.astro"
 
-const { projects, blog, tags, skills, sitemap } = routes
+const { projects, research, blog, tags, skills, sitemap } = routes
 
 interface Group {
   title: string
@@ -15,7 +15,7 @@ interface Group {
 }
 
 const groups: Group[] = [
-  { title: "Home", href: "/", links: [projects, blog, tags, skills, sitemap] },
+  { title: "Home", href: "/", links: [projects, research, blog, tags, skills, sitemap] },
   {
     title: "Feeds and files",
     links: ["/rss.xml", "/sitemap-index.xml", "/robots.txt", "/hiring.json"].map(href => ({

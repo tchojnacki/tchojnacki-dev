@@ -4,7 +4,7 @@ import { routes } from "~/consts/routes"
 import NavInner from "./NavInner"
 
 const { pathname } = Astro.url
-const links = [routes.about, routes.projects, routes.blog].map(link => ({
+const links = [routes.about, routes.projects, routes.research, routes.blog].map(link => ({
   ...link,
   current:
     link.href === "/"

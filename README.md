@@ -41,9 +41,11 @@
   - [/components](./src/components) - reusable UI components
   - [/consts](./src/consts) - various configuration flags used across the project
   - [/content](./src/content) - Astro content definitions
+    - [/education](./src/content/education) - degrees with grades, awards, and highlights
     - [/posts](./src/content/posts) - blog posts written in MDX
     - [/projects](./src/content/projects) - projects from my portfolio
     - [/skills](./src/content/skills) - short technology definitions
+    - [/works](./src/content/works) - publications and theses, with abstracts written in MDX
   - [/hooks](./src/hooks) - custom, reusable Preact hooks
   - [/layouts](./src/layouts) - page layouts
   - [/lib](./src/lib) - domain logic and utilities
