@@ -1,6 +1,5 @@
 import {
   IconBrandGithub,
-  IconCertificate,
   IconDownload,
   IconExternalLink,
   IconMessageStar,
@@ -9,7 +8,9 @@ import {
 } from "@tabler/icons-react"
 
 import ActionLinks from "~/components/common/ActionLinks"
-import SkillIcon from "~/components/skills/SkillIcon"
+import PolishBadge from "~/components/common/PolishBadge"
+import Tag from "~/components/common/Tag"
+import SkillChip from "~/components/skills/SkillChip"
 import type { Project, ProjectLink } from "~/content"
 import { cn } from "~/lib/cn"
 
@@ -19,7 +20,6 @@ const linkLabels: Record<ProjectLink["type"], string> = {
   documentation: "Documentation",
   download: "Download",
   thesis: "Thesis",
-  research: "Research Paper",
   blogpost: "Blog Post",
 }
 
@@ -29,7 +29,6 @@ const linkIcons: Record<ProjectLink["type"], typeof IconBrandGithub> = {
   documentation: IconNotebook,
   download: IconDownload,
   thesis: IconSchool,
-  research: IconCertificate,
   blogpost: IconMessageStar,
 }
 
@@ -70,7 +69,7 @@ export default function ProjectCard({ project, heading, priority = false }: Proj
       id={project.id}
       style={{ "--shot-duration": `${project.shotDuration}ms` }}
       className={cn(
-        "group overflow-hidden rounded-xl border border-line bg-surface shadow-xs",
+        "group scroll-mt-2 overflow-hidden rounded-xl border border-line bg-surface shadow-xs",
         deprecated && "opacity-60",
       )}
     >
@@ -104,16 +103,8 @@ export default function ProjectCard({ project, heading, priority = false }: Proj
             {project.tags.length > 0 && (
               <ul itemProp="keywords" className="flex flex-wrap gap-2">
                 {project.tags.map(tag => (
-                  <li
-                    key={tag}
-                    className={cn(
-                      "rounded-md px-2 py-0.5 text-xs font-medium",
-                      tag === "deprecated"
-                        ? "bg-subtle text-fg-muted"
-                        : "bg-accent-2-soft text-accent-2-text",
-                    )}
-                  >
-                    {tagLabels[tag]}
+                  <li key={tag} className="flex">
+                    <Tag muted={tag === "deprecated"}>{tagLabels[tag]}</Tag>
                   </li>
                 ))}
               </ul>
@@ -131,14 +122,7 @@ export default function ProjectCard({ project, heading, priority = false }: Proj
                 <dt className="pt-0.5 text-xs font-medium text-fg-subtle">{part.name}</dt>
                 <dd className="flex flex-wrap gap-1">
                   {part.skills.map(skill => (
-                    <a
-                      key={skill.id}
-                      href={`/skills/${skill.id}`}
-                      className="inline-flex items-center gap-1 rounded-md border border-line px-1.5 py-0.5 text-xs whitespace-nowrap text-fg-muted hover:bg-subtle hover:text-fg"
-                    >
-                      <SkillIcon skill={skill} className="size-3" decoration />
-                      {skill.name}
-                    </a>
+                    <SkillChip key={skill.id} skill={skill} />
                   ))}
                 </dd>
               </div>
@@ -153,22 +137,7 @@ export default function ProjectCard({ project, heading, priority = false }: Proj
                 label: linkLabels[link.type],
                 qualifier: link.part,
                 hrefLang: link.polish ? "pl" : undefined,
-                extra: primary =>
-                  link.polish && (
-                    <>
-                      <span
-                        aria-hidden="true"
-                        title="In Polish"
-                        className={cn(
-                          "rounded-sm px-1 text-[10px] font-semibold",
-                          primary ? "bg-current/15" : "bg-subtle text-fg-muted",
-                        )}
-                      >
-                        PL
-                      </span>
-                      <span className="sr-only"> (in Polish)</span>
-                    </>
-                  ),
+                extra: primary => link.polish && <PolishBadge primary={primary} />,
               }))}
             />
           )}

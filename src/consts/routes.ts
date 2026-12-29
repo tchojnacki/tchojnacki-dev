@@ -7,6 +7,10 @@ export const routes = {
     href: "/projects",
     label: "Projects",
   },
+  research: {
+    href: "/research",
+    label: "Research",
+  },
   blog: {
     href: "/blog",
     label: "Blog",

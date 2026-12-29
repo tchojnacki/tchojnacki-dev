@@ -17,3 +17,11 @@ export const Link: Story = {
     children: "Link",
   },
 }
+
+export const Quiet: Story = {
+  args: {
+    href: "",
+    children: "Link",
+    quiet: true,
+  },
+}

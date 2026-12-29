@@ -2,6 +2,8 @@ import { siNestjs, siReact, siTypescript } from "simple-icons"
 
 import type { PostEntryData } from "~/components/blog/list/PostEntry"
 import type { ProjectCardData } from "~/components/projects/ProjectCard"
+import type { EducationCardData } from "~/components/research/EducationCard"
+import type { WorkCardData } from "~/components/research/WorkCard"
 import type { SkillCardData } from "~/components/skills/SkillCard"
 
 export const skills = {
@@ -65,8 +67,9 @@ export const wideProject: ProjectCardData = {
   name: "Senso",
   tags: ["academic", "group"],
   links: [
-    { type: "thesis", href: "https://example.com/thesis.pdf", polish: true },
     { type: "repository", href: "https://github.com/tchojnacki", part: "Mobile", polish: false },
+    { type: "thesis", href: "/research#senso-thesis", polish: false },
+    { type: "documentation", href: "https://example.com/docs.pdf", polish: true },
   ],
   parts: [
     { name: "Mobile", skills: [skills.react, skills.typescript], tags: [], small: false },
@@ -78,4 +81,84 @@ export const wideProject: ProjectCardData = {
     height: 768,
   },
   shotDuration: 0,
+}
+
+export const article: WorkCardData = {
+  id: "tcp-article",
+  type: "article",
+  title:
+    "Test case prioritization: A systematic review using snowballing and TCPFramework with approach combinators",
+  authors: [
+    { name: "Tomasz Chojnacki", href: "/" },
+    { name: "Lech Madeyski", href: "https://madeyski.e-informatyka.pl" },
+  ],
+  keywords: ["test case prioritization", "ensemble methods"],
+  date: "2026-06",
+  venue: {
+    name: "Information and Software Technology",
+    href: "https://www.sciencedirect.com/journal/information-and-software-technology",
+    details: "vol. 194, 108062",
+  },
+  skills: [skills.typescript],
+  links: [
+    {
+      type: "article",
+      href: "https://doi.org/10.1016/j.infsof.2026.108062",
+      part: "ScienceDirect",
+      polish: false,
+    },
+    {
+      type: "preprint",
+      href: "https://doi.org/10.48550/arXiv.2603.00183",
+      part: "arXiv",
+      polish: false,
+    },
+  ],
+}
+
+export const groupThesis: WorkCardData = {
+  id: "senso-thesis",
+  type: "thesis",
+  title: "Development of a mobile application supporting elderly people and their caretakers",
+  level: "bachelor",
+  authors: [
+    { name: "Jakub Zehner", href: "https://jzehner.dev" },
+    { name: "Tomasz Chojnacki", href: "/" },
+  ],
+  keywords: ["mobile application", "React Native"],
+  date: "2023-12",
+  venue: {
+    name: "Wrocław University of Science and Technology",
+    href: "https://pwr.edu.pl/en",
+  },
+  skills: [skills.react, skills.typescript, skills.csharp],
+  links: [
+    { type: "thesis", href: "https://example.com/thesis.pdf", polish: true },
+    { type: "project", href: "/projects#senso", polish: false },
+  ],
+}
+
+export const degree: EducationCardData = {
+  id: "msc",
+  degree: "Master of Science",
+  abbreviation: "MSc",
+  field: "Applied Computer Science",
+  href: "https://wit.pwr.edu.pl/en/candidates/2nd-cycle-studies/applied-computer-science",
+  speciality: "Software Engineering",
+  institution: {
+    name: "Wrocław University of Science and Technology",
+    href: "https://pwr.edu.pl/en",
+  },
+  faculty: {
+    name: "Faculty of Information and Communication Technology",
+    href: "https://wit.pwr.edu.pl/en",
+  },
+  start: "2024-02",
+  end: "2025-07",
+  grade: "5.5 (excellent)",
+  awards: [
+    { name: "Among top 10 best faculty graduates", years: "2025" },
+    { name: "Rector's scholarship", years: "2024–2025" },
+  ],
+  skills: [skills.react, skills.typescript],
 }

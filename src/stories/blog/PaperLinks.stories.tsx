@@ -10,7 +10,7 @@ const meta = {
       {
         href: "https://doi.org/10.1016/j.infsof.2026.108062",
         label: "Article",
-        qualifier: "Elsevier",
+        qualifier: "ScienceDirect",
       },
       { href: "https://doi.org/10.48550/arXiv.2603.00183", label: "Preprint", qualifier: "arXiv" },
     ],

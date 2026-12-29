@@ -1,0 +1,59 @@
+---
+import { siOrcid } from "simple-icons"
+
+import Anchor from "~/components/common/Anchor"
+import Section from "~/components/common/Section"
+import SectionHeader from "~/components/common/SectionHeader"
+import EducationList from "~/components/research/EducationList.astro"
+import PeerReviewList from "~/components/research/PeerReviewList"
+import WorkList from "~/components/research/WorkList.astro"
+import SkillIcon from "~/components/skills/SkillIcon"
+import { peerReviews } from "~/consts/peerReviews"
+import { orcid } from "~/consts/socials"
+import { getWorks, type Work } from "~/content"
+import Listing from "~/layouts/Listing.astro"
+import { buttonClass } from "~/lib/button"
+
+const ofType = (type: Work["type"]) => (work: Work) => work.type === type
+
+const hasPreprints = (await getWorks()).some(ofType("preprint"))
+---
+
+<Listing
+  name="Research"
+  description="List of Tomasz Chojnacki's publications, theses and education."
+  lead="My publications, preprints, theses, peer reviews and academic background."
+>
+  <div slot="header" class="mt-6">
+    <Anchor href={orcid.href} className={buttonClass({ variant: "outline" })}>
+      <SkillIcon
+        skill={{ icon: siOrcid, name: orcid.label }}
+        className="size-4 text-fg-muted"
+        decoration
+      />
+      {orcid.label}
+    </Anchor>
+  </div>
+  <Section id="publications">
+    <SectionHeader id="publications" title="Publications" />
+    <WorkList heading={3} filter={ofType("article")} class="mt-8" />
+  </Section>
+  {hasPreprints && (
+    <Section id="preprints">
+      <SectionHeader id="preprints" title="Preprints" />
+      <WorkList heading={3} filter={ofType("preprint")} class="mt-8" />
+    </Section>
+  )}
+  <Section id="theses">
+    <SectionHeader id="theses" title="Theses" />
+    <WorkList heading={3} filter={ofType("thesis")} class="mt-8" />
+  </Section>
+  <Section id="peer-review">
+    <SectionHeader id="peer-review" title="Peer review" />
+    <PeerReviewList heading={3} reviews={peerReviews} className="mt-8" />
+  </Section>
+  <Section id="education">
+    <SectionHeader id="education" title="Education" />
+    <EducationList heading={3} class="mt-8" />
+  </Section>
+</Listing>

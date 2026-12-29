@@ -1,0 +1,33 @@
+---
+import { render } from "astro:content"
+
+import { getEducation, type Education } from "~/content"
+
+import { cardTypography } from "./cardTypography"
+import EducationCard from "./EducationCard"
+
+interface Props {
+  heading: number
+  filter?: (education: Education) => boolean
+  class?: string
+}
+
+const { heading, filter, class: className } = Astro.props
+
+const degrees = await Promise.all(
+  (await getEducation())
+    .filter(e => !filter || filter(e))
+    .map(async ({ entry, ...education }) => ({
+      education,
+      Content: (await render(entry)).Content,
+    })),
+)
+---
+
+<ul class:list={["flex flex-col gap-6", className]}>
+  {degrees.map(({ education, Content }) => (
+    <EducationCard {education} {heading}>
+      <Content components={cardTypography} />
+    </EducationCard>
+  ))}
+</ul>

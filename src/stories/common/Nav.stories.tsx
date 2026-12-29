@@ -7,7 +7,7 @@ const meta = {
   component: NavInner,
   title: "Common/Nav",
   args: {
-    links: [routes.about, routes.projects, routes.blog].map(link => ({
+    links: [routes.about, routes.projects, routes.research, routes.blog].map(link => ({
       ...link,
       current: link.href === "/blog",
     })),
