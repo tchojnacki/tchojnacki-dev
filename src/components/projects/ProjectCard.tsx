@@ -92,7 +92,7 @@ export default function ProjectCard({ project, heading, priority = false }: Proj
             loading={priority ? "eager" : "lazy"}
             fetchPriority={priority ? "high" : "auto"}
             decoding="async"
-            className="absolute inset-0 size-full object-cover object-top transition-[object-position] duration-600 ease-out group-focus-within:duration-(--shot-duration) group-focus-within:ease-in-out group-hover:duration-(--shot-duration) group-hover:ease-in-out motion-safe:group-focus-within:object-bottom motion-safe:group-hover:object-bottom"
+            className="absolute inset-0 size-full object-cover object-top transition-[object-position] duration-[calc(var(--shot-duration)/3)] ease-out group-focus-within:duration-(--shot-duration) group-focus-within:ease-in-out group-hover:duration-(--shot-duration) group-hover:ease-in-out motion-safe:group-focus-within:object-bottom motion-safe:group-hover:object-bottom"
           />
         </div>
         <article itemScope itemType="https://schema.org/CreativeWork" className="flex flex-col p-6">
