@@ -119,7 +119,7 @@ export default function Chart({
             return (
               <path
                 key={fi}
-                d={`M ${data.map(([x, y]) => `${x} ${y}`).join(" L ")}`}
+                d={data.map(([x, y], i) => `${i === 0 ? "M" : "L"} ${x} ${y}`).join(" ")}
                 strokeWidth={lineWidth}
                 className={strokeColors[color]}
               />
